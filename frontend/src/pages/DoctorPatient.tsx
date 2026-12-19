@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Activity, ArrowLeft, Check, FileText, FlaskConical, HeartPulse, Pill, ShieldAlert, Stethoscope } from "lucide-react";
-import { api, type Summary, type TimelineEvent, type TriageLevel } from "../api/client";
+import { api, type OcrResult, type Summary, type TimelineEvent, type TriageLevel } from "../api/client";
+import { AyushTab } from "../components/AyushTab";
+import { DocumentReview } from "../components/DocumentReview";
 import { SummaryEditor } from "../components/SummaryEditor";
 import { Timeline } from "../components/Timeline";
 import { Avatar } from "../components/ui/Avatar";
@@ -29,6 +31,8 @@ export default function DoctorPatient() {
   const [tab, setTab] = useState<Tab>("summary");
   const [error, setError] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [docs, setDocs] = useState<OcrResult[]>([]);
+  const [docsError, setDocsError] = useState(false);
   const [fhir, setFhir] = useState<Fhir>({ state: "checking" });
 
   const checkFhir = useCallback(async () => {
@@ -45,6 +49,7 @@ export default function DoctorPatient() {
     api.generateSummary(id).then((s) => { if (live) setSummary(s); }).catch(() => { if (live) setError(true); });
     api.timeline(id).then((r) => { if (live) setEvents(r.events); }).catch(() => undefined);
     api.queue().then((q) => { const me = q.find((r) => r.session_id === id); if (live && me) setLevel(me.red_flag_level); }).catch(() => undefined);
+    api.documents(id).then((r) => { if (live) setDocs(r.documents); }).catch(() => { if (live) setDocsError(true); });
     void checkFhir();
     return () => { live = false; };
   }, [id, checkFhir]);
@@ -100,9 +105,11 @@ export default function DoctorPatient() {
         <section>
           <div className="mb-4 print:hidden"><SegmentedControl<Tab> value={tab} onChange={setTab} options={tabs} onGradient={false} /></div>
           {tab === "summary" && <SummaryEditor key={summary.generated_at} summary={summary} onChange={(n) => void save(n)} />}
-          {tab === "documents" && <p className="rounded-card bg-surface p-6 text-ink shadow-card">{t("drDocsComingSoon", "en")}</p>}
+          {tab === "documents" && (docs.length
+            ? <DocumentReview docs={docs} onError={() => setNote(t("drSaveError", "en"))} />
+            : <p className="rounded-card bg-surface p-6 text-ink shadow-card">{docsError ? t("drDocsLoadError", "en") : t("drNoDocs", "en")}</p>)}
           {tab === "timeline" && <Timeline events={events} />}
-          {tab === "ayush" && <p className="rounded-card bg-surface p-6 text-ink shadow-card">{t("drAyushNote", "en")}</p>}
+          {tab === "ayush" && <AyushTab summary={summary} onChange={(n) => void save(n)} />}
         </section>
         <aside className="grid grid-cols-2 content-start gap-3 print:hidden" aria-label="Records">
           <RecordTile icon={<Stethoscope size={24} strokeWidth={1.5} />} title={t("drConditions", "en")} count={`${summary.past_history.length}`} onClick={() => jump("sec-conditions")} />
@@ -110,7 +117,7 @@ export default function DoctorPatient() {
           <RecordTile icon={<Activity size={24} strokeWidth={1.5} />} title={t("drVitals", "en")} count={`${t("drSeverity", "en")} ${summary.hpi_socrates.severity || "-"}`} onClick={() => jump("sec-vitals")} />
           <RecordTile icon={<FlaskConical size={24} strokeWidth={1.5} />} title={t("drLabs", "en")} count={`${summary.abnormal_reports.length} ${t("drAbnormal", "en")}`} abnormal={summary.abnormal_reports.length > 0} onClick={() => jump("sec-labs")} />
           <RecordTile icon={<ShieldAlert size={24} strokeWidth={1.5} />} title={t("drAllergies", "en")} count={`${summary.allergies.length}`} onClick={() => jump("sec-allergies")} />
-          <RecordTile icon={<FileText size={24} strokeWidth={1.5} />} title={t("drDocs", "en")} count="" disabled comingSoonLabel={t("comingSoon", "en")} />
+          <RecordTile icon={<FileText size={24} strokeWidth={1.5} />} title={t("drDocs", "en")} count={`${docs.length} ${t("drDocCount", "en")}`} onClick={() => setTab("documents")} />
           <div className="col-span-2 flex items-center gap-2 text-sm text-text-secondary"><HeartPulse size={16} aria-hidden />{note}</div>
         </aside>
       </div>

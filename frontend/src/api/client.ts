@@ -1,6 +1,7 @@
 /** Typed API client matching docs/API.md exactly. Same origin, so paths are relative. */
 import type { Lang } from "../i18n/strings";
 import { mockAckAlert, mockFhir, mockGenerateSummary, mockQueue, mockSaveSummary, mockTimeline, mockValidateFhir, mockResolveAlert, mockSubscribeAlerts } from "./mockDoctor";
+import { mockDocuments, mockUpdateDocument } from "./mockDocs";
 import { mockAck, mockCreateSession, mockIntakeNext, mockOcr, mockSessionAlert, mockTriage } from "./mock";
 
 export type TriageLevel = "emergency" | "urgent" | "none";
@@ -172,6 +173,8 @@ const realApi = {
   },
   updateDocument: (doc_id: string, corrections: Correction[]) =>
     request<{ ok: boolean; doc_id: string; applied: AppliedCorrection[] }>(`/api/documents/${doc_id}`, json("PUT", { corrections })),
+  /** Scanned documents of a session. NOT in docs/API.md yet: assumed GET /api/documents?session_id=; callers must handle failure. */
+  documents: (session_id: string) => request<{ documents: OcrResult[] }>(`/api/documents?session_id=${encodeURIComponent(session_id)}`),
   timeline: (session_id: string) => request<{ events: TimelineEvent[] }>(`/api/timeline/${session_id}`),
   generateSummary: (session_id: string) => request<Summary>(`/api/summary/${session_id}`, json("POST", {})),
   saveSummary: (session_id: string, summary: Summary) => request<Summary>(`/api/summary/${session_id}`, json("PUT", summary)),
@@ -213,7 +216,9 @@ const mockApi: typeof realApi = {
   intakeNext: async (body) => mockIntakeNext(body),
   triage: async (text, lang) => mockTriage(text, lang),
   sessionAlert: async (id) => mockSessionAlert(id),
-  ocr: async (_id, file) => mockOcr(file),
+  ocr: async (id, file) => mockOcr(file, id),
+  documents: async (id) => ({ documents: mockDocuments(id) }),
+  updateDocument: async (docId, corrections) => mockUpdateDocument(docId, corrections),
   ackAlert: async (id, staff) => (staff ? mockAckAlert(id, staff) : mockAck(id)),
   resolveAlert: async (id) => mockResolveAlert(id),
   queue: async () => mockQueue(),
