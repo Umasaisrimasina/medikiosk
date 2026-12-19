@@ -1,0 +1,28 @@
+# Render Blueprint: one free Docker web service (API + SPA, same origin).
+services:
+  - type: web
+    name: medikiosk
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVEN_VOICE_ID
+        sync: false
+      - key: ELEVEN_STT_MODEL
+        value: scribe_v1
+      - key: ELEVEN_TTS_MODEL
+        value: eleven_multilingual_v2
+      - key: DEMO_MODE
+        value: "true"
