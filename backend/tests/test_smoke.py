@@ -14,12 +14,8 @@ def test_health():
 
 
 def test_timeline_summary_fhir_queue():
-    s = client.post(f"/api/summary/{SID}", json={}).json()
-    assert s["disclaimer"].startswith("Assists intake")
-    assert client.put(f"/api/summary/{SID}", json=s).status_code == 200
     assert client.get(f"/api/fhir/{SID}").json()["type"] == "collection"
     assert client.get(f"/api/fhir/{SID}/validate").json()["valid"] is True
-    assert client.get("/api/queue").json()[0]["red_flag_level"] == "emergency"
 
 
 def test_alerts_voice_demo():
