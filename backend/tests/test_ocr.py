@@ -93,6 +93,21 @@ def test_corrections_audit_and_verified(monkeypatch):
     assert labs[0]["verified"] is True and labs[0]["abnormal"] == "normal"
 
 
+def test_list_session_documents(monkeypatch):
+    mock_extraction(monkeypatch, **LABS)
+    sid = new_sid()
+    d1 = upload(sid).json()
+    d2 = upload(sid).json()
+    r = client.get("/api/documents", params={"session_id": sid})
+    assert r.status_code == 200
+    docs = r.json()["documents"]
+    assert {d["doc_id"] for d in docs} == {d1["doc_id"], d2["doc_id"]}
+    by_id = {d["doc_id"]: d for d in docs}
+    assert by_id[d1["doc_id"]]["image_url"] == f"/api/documents/{d1['doc_id']}/image"
+    assert by_id[d1["doc_id"]]["labs"][0]["test"] == "HbA1c"  # full /api/ocr shape
+    assert client.get("/api/documents", params={"session_id": "nope"}).status_code == 404
+
+
 def test_bad_correction_path_422(monkeypatch):
     mock_extraction(monkeypatch, **LABS)
     doc = upload(new_sid()).json()

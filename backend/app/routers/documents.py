@@ -1,12 +1,21 @@
 """Document image + doctor corrections."""
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from fastapi.responses import FileResponse
 
-from ..models import DocumentUpdateIn, DocumentUpdateOut
+from ..models import DocumentListOut, DocumentUpdateIn, DocumentUpdateOut, OcrResult
 from ..services import documents
-from ..services.ocr_service import MIME_BY_EXT
+from ..services.ocr_service import MIME_BY_EXT, list_documents
+from ..services.sessions import get_session
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
+
+
+@router.get("", response_model=DocumentListOut)
+def session_documents(session_id: str = Query(...)) -> DocumentListOut:
+    """All scanned documents of a session, each in the /api/ocr result shape (oldest first)."""
+    get_session(session_id)
+    docs = list_documents(session_id)
+    return DocumentListOut(documents=[OcrResult.model_validate(d["extracted"]) for d in docs])
 
 
 @router.get("/{doc_id}/image")

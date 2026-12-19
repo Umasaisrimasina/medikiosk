@@ -139,6 +139,10 @@ class OcrResult(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
+class DocumentListOut(BaseModel):
+    documents: list[OcrResult] = Field(default_factory=list)
+
+
 class Correction(BaseModel):
     path: str
     old: Optional[str | int | float | bool] = None
