@@ -56,6 +56,18 @@ def test_tap_flow_walks_backbone_in_order():
     assert r["question_id"] == "site" and r["input_type"] == "body_map"
 
 
+def test_name_answer_never_calls_the_llm(monkeypatch):
+    # The first question must stay snappy on a cold instance: no LLM slot-fill on the name.
+    def boom(*a, **k):
+        raise AssertionError("LLM must not be called for the name question")
+    monkeypatch.setattr(socrates, "llm_slot_fill", boom)
+    sid = new_session()["session_id"]
+    nxt(sid)
+    r = nxt(sid, question_id="name", answer_text="Ramesh Kumar", input_mode="text")
+    assert r["question_id"] == "age"  # flow advanced
+    assert socrates.sessions.get_fields(sid)["name"] == "Ramesh Kumar"
+
+
 def test_slot_filling_skips_filled_questions(monkeypatch):
     sid = new_session()["session_id"]
     for q, v in (("name", "Ravi"), ("age", 52), ("sex", "M")):

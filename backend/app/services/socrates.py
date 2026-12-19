@@ -219,7 +219,10 @@ def process_answer(session_id: str, lang: str, question_id: Optional[str], answe
     if field not in wanted:
         wanted.append(field)
     wanted = [w for w in wanted if w in SlotFill.model_fields]
-    extracted = llm_slot_fill(text, wanted, field) if input_mode != "tap" else {}
+    # The name is a proper noun with nothing to extract; never spend a (cold, slow) LLM call on the
+    # very first question — it stays snappy and offline-safe. Slot-filling still runs on richer answers.
+    use_llm = input_mode != "tap" and field != "name"
+    extracted = llm_slot_fill(text, wanted, field) if use_llm else {}
     for f, v in extracted.items():
         sessions.save_answer(session_id, None, f, v, text, lang, input_mode)
     if field not in extracted:  # keep the flow moving: store what the patient said for this question
