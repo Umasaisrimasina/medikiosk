@@ -94,6 +94,10 @@ export default function DoctorPatient() {
             <div className="flex-1">
               <h1 className="text-[28px] font-semibold text-white">{p.name ?? "Unknown"}</h1>
               <p className="text-base text-white/85">{[p.age, p.sex ? SEX[p.sex] ?? p.sex : null].filter((x) => x != null).join(" · ")} · {t("token", "en")} {p.token}</p>
+              <p className="mt-1 flex items-center gap-2 text-sm text-white/85">
+                <span>{t("abha", "en")} MOCK-{p.token}</span>
+                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-medium text-white">{t("abdmMock", "en")}</span>
+              </p>
             </div>
             <TriageBadge level={level} english />
           </div>

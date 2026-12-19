@@ -171,6 +171,8 @@ export const strings = {
   tabScan: { en: "Prescription", hi: "पर्चा", te: "ప్రిస్క్రిప్షన్", ta: "மருந்துச்சீட்டு" },
   tabReports: { en: "Reports", hi: "रिपोर्ट", te: "రిపోర్ట్‌లు", ta: "அறிக்கைகள்" },
   token: { en: "Token", hi: "टोकन", te: "టోకెన్", ta: "டோக்கன்" },
+  abha: { en: "ABHA", hi: "ABHA", te: "ABHA", ta: "ABHA" },
+  abdmMock: { en: "ABDM-ready mock", hi: "ABDM-ready mock", te: "ABDM-ready mock", ta: "ABDM-ready mock" },
   helpLabel: { en: "Help", hi: "मदद", te: "సహాయం", ta: "உதவி" },
   errorGeneric: { en: "Something went wrong. Please try again.", hi: "कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।", te: "ఏదో తప్పు జరిగింది. దయచేసి మళ్ళీ ప్రయత్నించండి.", ta: "ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்." },
   retry: { en: "Try again", hi: "फिर कोशिश करें", te: "మళ్ళీ ప్రయత్నించండి", ta: "மீண்டும் முயற்சிக்கவும்" },
