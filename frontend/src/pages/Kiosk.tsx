@@ -79,6 +79,10 @@ export default function Kiosk() {
     else void submit({ answer_value: choice[0], input_mode: "tap" });
   };
 
+  // A transient error (e.g. a cold free-tier instance timing out) leaves us on the same question;
+  // always offer a retry that re-runs the last step so the flow never looks stuck.
+  const retry = () => { if (current) next(); else void begin(); };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" && (e.target as HTMLElement | null)?.tagName !== "BUTTON") next();
@@ -143,7 +147,7 @@ export default function Kiosk() {
         <FilledChips fields={filled} />
         {error && (
           <p role="alert" className="text-center text-sm font-semibold text-emergency">
-            {t("errorGeneric", lang)} {!current && <button type="button" className="underline" onClick={() => void begin()}>{t("retry", lang)}</button>}
+            {t("errorGeneric", lang)} <button type="button" className="underline" onClick={retry}>{t("retry", lang)}</button>
           </p>
         )}
         {current && current.question_text && (
