@@ -1,8 +1,9 @@
 /** Contract-shaped mock API (docs/API.md) used when VITE_USE_MOCKS=true and the backend is not ready.
  *  Question text exists in en and hi only (te/ta fall back to English); the real backend has all four. */
 import type {
-  IntakeNextRequest, IntakeNextResponse, IntakeOption, InputType, SessionAlert, SessionOut, TriageResult, TriageReason,
+  IntakeNextRequest, IntakeNextResponse, IntakeOption, InputType, OcrResult, SessionAlert, SessionOut, TriageResult, TriageReason,
 } from "./client";
+import { mockAlertStatus, mockAckAlert, raiseMockAlert } from "./mockDoctor";
 import { t, type Lang, type StringKey } from "../i18n/strings";
 
 interface MockQ {
@@ -56,7 +57,7 @@ const BANK: MockQ[] = [
     { value: "thyroid", icon: "activity", en: "Thyroid", hi: "थायरॉइड" }, { value: "none", icon: "ban", en: "None", hi: "कोई नहीं" }] },
 ];
 
-interface Sess { token: string; answered: Set<string>; filled: Set<string>; alertId: string | null; alertAt: number }
+interface Sess { token: string; answered: Set<string>; filled: Set<string>; alertId: string | null; alertAt: number; name?: string }
 const sessions = new Map<string, Sess>();
 const ACK_AFTER_MS = 6000;
 
@@ -122,8 +123,12 @@ export function mockIntakeNext(req: IntakeNextRequest): IntakeNextResponse {
     const tr = mockTriage(text, req.lang);
     if (tr.red_flag) {
       red = tr;
-      if (!sess.alertId) { sess.alertId = `al-${Date.now()}`; sess.alertAt = Date.now(); }
+      if (!sess.alertId) {
+        sess.alertId = `al-${Date.now()}`; sess.alertAt = Date.now();
+        raiseMockAlert(sess.alertId, req.session_id, sess.token, tr.reasons, sess.name);
+      }
     }
+    if (q?.id === "name" && req.answer_text) sess.name = req.answer_text;
     if (q) { sess.answered.add(q.id); sess.filled.add(q.field); }
     if (req.answer_text) {
       filled = slotFill(req.answer_text, sess);
@@ -138,16 +143,46 @@ export function mockIntakeNext(req: IntakeNextRequest): IntakeNextResponse {
   return build(next, sess, req.lang, red, filled);
 }
 
-/** Mock of GET /api/session/{id}/alert: flips to acknowledged a few seconds after the alert was raised. */
+/** Mock of GET /api/session/{id}/alert: follows the dashboard's ack/resolve; self-acknowledges after a few seconds if nobody does. */
 export function mockSessionAlert(id: string): SessionAlert {
   const s = sessions.get(id);
   if (!s?.alertId) return { alert_id: null, status: "none" };
-  const acked = Date.now() - s.alertAt > ACK_AFTER_MS;
+  const bus = mockAlertStatus(s.alertId);
+  if (bus === "resolved") return { alert_id: s.alertId, level: "emergency", status: "resolved" };
+  const acked = bus === "acknowledged" || Date.now() - s.alertAt > ACK_AFTER_MS;
   return { alert_id: s.alertId, level: "emergency", status: acked ? "acknowledged" : "awaiting_ack", staff_name: acked ? "Nurse Priya" : null };
 }
 
 /** Mock of POST /api/alerts/{id}/ack (kiosk fallback long-press). */
 export function mockAck(alertId: string) {
   for (const s of sessions.values()) if (s.alertId === alertId) s.alertAt = 0;
+  mockAckAlert(alertId, "Kiosk");
   return { alert_id: alertId, status: "acknowledged" as const, staff_name: "Kiosk", updated_at: new Date().toISOString() };
+}
+
+/** Mock of POST /api/ocr: a lab report when the file name mentions "lab"/"report", else a prescription with one uncertain dose. */
+export async function mockOcr(file: File): Promise<OcrResult> {
+  await new Promise((r) => setTimeout(r, 1400));
+  const image_url = URL.createObjectURL(file);
+  const isLab = /lab|report|blood/i.test(file.name);
+  if (isLab) {
+    return {
+      doc_id: `doc-${Date.now()}`, doc_type: "lab_report", doc_date: "2026-11-02", prescriber: null, image_url,
+      medications: [], diagnoses: [], warnings: [],
+      labs: [
+        { test: "HbA1c", value: "8.2", unit: "%", ref_range: "4.0-5.6", ref_range_source: "report", abnormal: "high", confidence: 0.96, uncertain: false, bbox: null },
+        { test: "Hemoglobin", value: "10.2", unit: "g/dL", ref_range: "13.0-17.0", ref_range_source: "report", abnormal: "low", confidence: 0.94, uncertain: false, bbox: null },
+        { test: "Creatinine", value: "0.9", unit: "mg/dL", ref_range: "0.7-1.3", ref_range_source: "report", abnormal: "normal", confidence: 0.9, uncertain: false, bbox: null },
+      ],
+    };
+  }
+  return {
+    doc_id: `doc-${Date.now()}`, doc_type: "prescription", doc_date: "2026-10-15", prescriber: "Dr. A. Rao", image_url,
+    medications: [
+      { name: "Metformin", dose: null, frequency: "BD (twice daily)", duration: "30 days", route: "oral", confidence: 0.55, uncertain: true, alternatives: ["500 mg", "850 mg"], bbox: null },
+      { name: "Amlodipine", dose: "5 mg", frequency: "OD (once daily)", duration: "30 days", route: "oral", confidence: 0.92, uncertain: false, alternatives: [], bbox: null },
+    ],
+    labs: [], diagnoses: [{ text: "Type 2 diabetes mellitus", confidence: 0.9, uncertain: false, bbox: null }],
+    warnings: ["Dose of Metformin is hard to read"],
+  };
 }
