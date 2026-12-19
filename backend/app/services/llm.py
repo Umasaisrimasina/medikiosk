@@ -29,14 +29,14 @@ class LLMUnavailable(Exception):
 
 
 def _call_gemini(model: str, prompt: str, schema: type[BaseModel],
-                 images: Optional[list[Image]]) -> str:
+                 images: Optional[list[Image]], timeout_s: int = TIMEOUT_S) -> str:
     """Call Gemini in JSON mode and return the raw JSON text."""
     from google import genai
     from google.genai import types
 
     client = genai.Client(
         api_key=get_settings().gemini_api_key,
-        http_options=types.HttpOptions(timeout=TIMEOUT_S * 1000),
+        http_options=types.HttpOptions(timeout=timeout_s * 1000),
     )
     parts: list = [types.Part.from_bytes(data=d, mime_type=m) for d, m in (images or [])]
     parts.append(prompt)
@@ -47,7 +47,7 @@ def _call_gemini(model: str, prompt: str, schema: type[BaseModel],
     return resp.text or ""
 
 
-def _call_groq(prompt: str, schema: type[BaseModel]) -> str:
+def _call_groq(prompt: str, schema: type[BaseModel], timeout_s: int = TIMEOUT_S) -> str:
     """Call Groq (OpenAI-compatible, text only) in JSON mode and return the raw JSON text."""
     s = get_settings()
     system = "Reply with a single JSON object matching this JSON schema: " + json.dumps(
@@ -58,7 +58,7 @@ def _call_groq(prompt: str, schema: type[BaseModel]) -> str:
         "response_format": {"type": "json_object"},
         "temperature": 0.1,
     }
-    r = httpx.post(GROQ_URL, json=body, timeout=TIMEOUT_S,
+    r = httpx.post(GROQ_URL, json=body, timeout=timeout_s,
                    headers={"Authorization": f"Bearer {s.groq_api_key}"})
     r.raise_for_status()
     return r.json()["choices"][0]["message"]["content"]
@@ -78,25 +78,28 @@ def _attempts(images: Optional[list[Image]]) -> list[tuple[str, str]]:
 
 
 def _run_once(provider: str, model: str, prompt: str, schema: type[T],
-              images: Optional[list[Image]]) -> T:
+              images: Optional[list[Image]], timeout_s: int = TIMEOUT_S) -> T:
     """Make one call and validate the output against the schema."""
-    raw = _call_gemini(model, prompt, schema, images) if provider == "gemini" \
-        else _call_groq(prompt, schema)
+    raw = _call_gemini(model, prompt, schema, images, timeout_s) if provider == "gemini" \
+        else _call_groq(prompt, schema, timeout_s)
     return schema.model_validate(json.loads(raw))
 
 
-def generate_json(prompt: str, schema: type[T], images: Optional[list[Image]] = None) -> T:
+def generate_json(prompt: str, schema: type[T], images: Optional[list[Image]] = None,
+                  *, timeout_s: int = TIMEOUT_S, retries: int = RETRIES) -> T:
     """Return `schema` populated by the LLM, or raise LLMUnavailable.
 
-    Each configured (provider, model) gets 1 attempt plus 1 retry. Never logs the prompt.
+    Each configured (provider, model) gets 1 attempt plus `retries` more. Best-effort callers can
+    pass a smaller `timeout_s`/`retries=0` so a slow or failing provider fails fast. Never logs the
+    prompt.
     """
     plan = _attempts(images)
     if not plan:
         raise LLMUnavailable("no LLM configured")
     for provider, model in plan:
-        for attempt in range(RETRIES + 1):
+        for attempt in range(retries + 1):
             try:
-                return _run_once(provider, model, prompt, schema, images)
+                return _run_once(provider, model, prompt, schema, images, timeout_s)
             except Exception as exc:  # noqa: BLE001 - any failure means "try the next option"
                 # Include the HTTP status/message so a key/quota issue (403/429) is distinguishable
                 # from a transient provider outage (500/503). Never logs the prompt.

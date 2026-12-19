@@ -5,6 +5,8 @@ import tempfile
 _TMP = tempfile.mkdtemp(prefix="medikiosk-test-")
 os.environ["DATABASE_URL"] = os.path.join(_TMP, "test.db")
 os.environ["STORAGE_DIR"] = os.path.join(_TMP, "storage")
+# Keep tests hermetic from a developer's .env (e.g. the demo OCR stub).
+os.environ["OCR_DEMO_STUB"] = "false"
 for _k in ("GEMINI_API_KEY", "GROQ_API_KEY", "ELEVENLABS_API_KEY"):
     os.environ[_k] = ""
 

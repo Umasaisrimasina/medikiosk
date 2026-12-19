@@ -4,7 +4,7 @@ from typing import Optional
 from fastapi import APIRouter
 
 from ..models import IntakeNextRequest, IntakeNextResponse, TriageResult
-from ..services import alerts_bus, followups, redflags, sessions, socrates
+from ..services import acknowledge, alerts_bus, followups, redflags, sessions, socrates
 
 router = APIRouter(prefix="/api/intake", tags=["intake"])
 
@@ -45,6 +45,7 @@ def intake_next(body: IntakeNextRequest) -> IntakeNextResponse:
         triage = None
     filled = socrates.process_answer(body.session_id, body.lang, body.question_id,
                                      body.answer_text, body.answer_value, body.input_mode)
+    ack = _acknowledge(body)
     severity_touched = body.question_id == "severity" or "severity" in filled
     escalated = _severity_triage(body.session_id, body.lang, triage) if severity_touched else triage
     if escalated is not triage and escalated is not None:
@@ -55,8 +56,26 @@ def intake_next(body: IntakeNextRequest) -> IntakeNextResponse:
     if nxt is None or nxt.get("group") == "ayush":  # backbone finished: at most 2 LLM follow-ups
         follow = followups.next_followup(body.session_id, body.lang, fields)
         if follow is not None:
-            follow.filled_fields, follow.red_flag = filled, triage
+            follow.filled_fields, follow.red_flag, follow.ack = filled, triage, ack
             return follow
     resp = socrates.build_response(nxt, fields, body.lang, filled)
     resp.red_flag = triage
+    resp.ack = ack
     return resp
+
+
+def _acknowledge(body: IntakeNextRequest) -> Optional[str]:
+    """Warm acknowledgement of the just-submitted answer; None on the opening fetch (no answer)."""
+    if body.question_id is None:
+        return None
+    asked = socrates.get_question(body.question_id)
+    q_text = (asked.get(f"text_{body.lang}") or asked.get("text_en", "")) if asked else ""
+    if body.answer_text:
+        ans = body.answer_text
+    elif isinstance(body.answer_value, list):
+        ans = ", ".join(str(v) for v in body.answer_value)
+    elif body.answer_value is not None:
+        ans = str(body.answer_value)
+    else:
+        ans = ""
+    return acknowledge.acknowledge(q_text, ans, body.lang) or None

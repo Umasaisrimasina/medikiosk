@@ -93,6 +93,8 @@ class IntakeNextResponse(BaseModel):
     progress: float = 0.0
     done: bool = False
     red_flag: Optional[TriageResult] = None
+    # Warm one-line acknowledgement of the previous answer (Gemini), shown/spoken before this question.
+    ack: Optional[str] = None
 
 
 # --- OCR / documents ---------------------------------------------------------

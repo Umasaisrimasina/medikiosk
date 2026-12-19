@@ -56,6 +56,24 @@ def test_tap_flow_walks_backbone_in_order():
     assert r["question_id"] == "site" and r["input_type"] == "body_map"
 
 
+def test_question_includes_friendly_ack(monkeypatch):
+    monkeypatch.setattr(llm, "generate_json",
+                        lambda p, schema, images=None, **kw: schema(ack="Got it, thanks!"))
+    sid = new_session()["session_id"]
+    assert nxt(sid)["ack"] is None  # opening fetch: no answer to acknowledge
+    r = nxt(sid, question_id="name", answer_value="Ravi")
+    assert r["ack"] == "Got it, thanks!" and r["question_id"] == "age"
+
+
+def test_ack_falls_back_to_localised_thanks_when_llm_down(monkeypatch):
+    def boom(*a, **k):
+        raise llm.LLMUnavailable("down")
+    monkeypatch.setattr(llm, "generate_json", boom)
+    sid = new_session()["session_id"]
+    nxt(sid, lang="te")
+    assert nxt(sid, lang="te", question_id="name", answer_value="Ravi")["ack"] == "ధన్యవాదాలు."
+
+
 def test_name_answer_never_calls_the_llm(monkeypatch):
     # The first question must stay snappy on a cold instance: no LLM slot-fill on the name.
     def boom(*a, **k):
