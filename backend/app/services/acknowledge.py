@@ -3,6 +3,7 @@
 Best-effort and fast-fail: if the LLM is slow or unavailable it returns a friendly localised
 fallback so it never blocks or slows the intake loop. Never diagnoses, advises or reassures.
 """
+import hashlib
 import logging
 import re
 
@@ -13,8 +14,22 @@ from . import llm
 log = logging.getLogger(__name__)
 
 LANG_NAME = {"en": "English", "hi": "Hindi", "te": "Telugu", "ta": "Tamil"}
-# Shown when the LLM is unavailable; still friendly, in the patient's language.
-FALLBACK = {"en": "Thank you.", "hi": "धन्यवाद।", "te": "ధన్యవాదాలు.", "ta": "நன்றி."}
+# Shown when the LLM is unavailable; still warm and varied so it reads like a real acknowledgement.
+FALLBACKS = {
+    "en": ["Okay, got it!", "Thanks, noted!", "Got it, thank you!", "Perfect, thank you!",
+           "Alright, noted down!"],
+    "hi": ["ठीक है, समझ गया!", "धन्यवाद, नोट कर लिया!", "बढ़िया, धन्यवाद!", "ठीक है, दर्ज कर लिया!"],
+    "te": ["సరే, అర్థమైంది!", "ధన్యవాదాలు, నోట్ చేసుకున్నాను!", "బాగుంది, ధన్యవాదాలు!",
+           "సరే, నమోదు చేసాను!"],
+    "ta": ["சரி, புரிந்தது!", "நன்றி, குறித்துக்கொண்டேன்!", "நன்று, நன்றி!", "சரி, பதிவு செய்தேன்!"],
+}
+
+
+def _fallback(answer: str, lang: str) -> str:
+    """A friendly acknowledgement, varied by answer so consecutive questions differ."""
+    opts = FALLBACKS.get(lang, FALLBACKS["en"])
+    idx = int(hashlib.md5(answer.encode("utf-8")).hexdigest(), 16) % len(opts)
+    return opts[idx]
 # Reject anything that strays into clinical advice/diagnosis/reassurance.
 _ADVICE = re.compile(r"\b(should|recommend|diagnos|treat|medic|prescrib|don'?t worry|will be fine|"
                      r"serious|dangerous|take .* tablet)", re.I)
@@ -37,7 +52,7 @@ def acknowledge(question: str, answer: str, lang: str) -> str:
     answer = (answer or "").strip()
     if not answer:
         return ""
-    fallback = FALLBACK.get(lang, FALLBACK["en"])
+    fallback = _fallback(answer, lang)
     prompt = _PROMPT.format(lang=LANG_NAME.get(lang, "English"), question=(question or "")[:200],
                             answer=answer[:300])
     try:

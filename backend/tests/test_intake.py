@@ -66,12 +66,13 @@ def test_question_includes_friendly_ack(monkeypatch):
 
 
 def test_ack_falls_back_to_localised_thanks_when_llm_down(monkeypatch):
+    from app.services.acknowledge import FALLBACKS
     def boom(*a, **k):
         raise llm.LLMUnavailable("down")
     monkeypatch.setattr(llm, "generate_json", boom)
     sid = new_session()["session_id"]
     nxt(sid, lang="te")
-    assert nxt(sid, lang="te", question_id="name", answer_value="Ravi")["ack"] == "ధన్యవాదాలు."
+    assert nxt(sid, lang="te", question_id="name", answer_value="Ravi")["ack"] in FALLBACKS["te"]
 
 
 def test_name_answer_never_calls_the_llm(monkeypatch):
