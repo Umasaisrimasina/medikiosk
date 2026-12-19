@@ -108,6 +108,21 @@ def test_list_session_documents(monkeypatch):
     assert client.get("/api/documents", params={"session_id": "nope"}).status_code == 404
 
 
+def test_demo_stub_returns_canned_docs(monkeypatch):
+    from app.services import ocr_service as ocr
+    monkeypatch.setattr(ocr, "STUB_DELAY_S", 0)
+    monkeypatch.setattr(ocr.get_settings(), "ocr_demo_stub", True)
+    sid = new_sid()
+    lab = client.post("/api/ocr", data={"session_id": sid},
+                      files={"file": ("ravi_lab_report.png", PNG, "image/png")}).json()
+    assert lab["doc_type"] == "lab_report" and lab["doc_date"] == "2026-03-14"
+    flags = {l["test"]: l["abnormal"] for l in lab["labs"]}
+    assert flags["Hemoglobin"] == "low" and flags["Glycated Haemoglobin, HbA1c"] == "high"
+    rx = client.post("/api/ocr", data={"session_id": sid},
+                     files={"file": ("scan.png", PNG, "image/png")}).json()
+    assert rx["doc_type"] == "prescription" and rx["medications"][0]["name"] == "Metformin"
+
+
 def test_bad_correction_path_422(monkeypatch):
     mock_extraction(monkeypatch, **LABS)
     doc = upload(new_sid()).json()

@@ -20,4 +20,4 @@ async def ocr(session_id: str = Form(...), file: UploadFile = File(...)) -> OcrR
         raise HTTPException(status_code=413, detail="file too large")
     if not data:
         raise HTTPException(status_code=400, detail="unsupported file type")
-    return ocr_service.process_upload(session_id, data, mime)
+    return ocr_service.process_upload(session_id, data, mime, file.filename)

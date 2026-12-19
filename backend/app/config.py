@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     eleven_stt_model: str = "scribe_v3"
     eleven_tts_model: str = "eleven_v4_turbo"
     demo_mode: bool = True
+    # When true, /api/ocr returns canned demo extractions (prescription / lab report) instead of
+    # calling the vision LLM — used for a deterministic demo deploy. Off by default (real OCR).
+    ocr_demo_stub: bool = False
     database_url: str = "medikiosk.db"
     # Uploaded document images (git-ignored); one sub-folder per session.
     storage_dir: str = str(Path(__file__).resolve().parents[1] / "storage")

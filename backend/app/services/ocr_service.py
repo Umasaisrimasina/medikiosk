@@ -8,6 +8,7 @@ Rules enforced here, not left to the model:
 """
 import json
 import logging
+import time
 import uuid
 from pathlib import Path
 from typing import Optional
@@ -92,8 +93,78 @@ def postprocess(ex: OcrExtraction) -> OcrExtraction:
     return ex
 
 
-def extract(data: bytes, mime: str) -> OcrExtraction:
+# ===== Demo OCR stub (enabled by OCR_DEMO_STUB / settings.ocr_demo_stub) ======================
+# For a deterministic demo deploy where the vision LLM may be unavailable or variable, `extract()`
+# returns canned demo extractions instead of calling the model. The document is picked by filename:
+# a lab report maps to the CBC + biochemistry panel, anything else to the prescription. Off by
+# default (real OCR); turned on via the OCR_DEMO_STUB env var.
+STUB_DELAY_S = 2.5  # fake "reading the image" pause so it feels like real OCR
+
+_DEMO_PRESCRIPTION = {
+    "doc_type": "prescription", "doc_date": "2025-11-12", "prescriber": "Dr. S. Rao",
+    "medications": [
+        {"name": "Metformin", "dose": "500 mg", "frequency": "BD", "duration": "30 days",
+         "route": "oral", "confidence": 0.93, "uncertain": False},
+        {"name": "Amlodipine", "dose": None, "frequency": "OD", "duration": "30 days",
+         "route": "oral", "confidence": 0.45, "uncertain": True, "alternatives": ["2.5 mg", "5 mg"]},
+    ],
+    "labs": [], "diagnoses": [],
+    "warnings": ["Some fields were unreadable or low confidence and are left for the doctor to verify."],
+}
+
+# Values and printed ranges from Ravi Kumar's synthetic CBC + biochemistry report (Mar 2026).
+# abnormal flags are computed by postprocess() from the printed ranges (ref_range_source="report").
+def _lab(test, value, unit, ref_range):
+    return {"test": test, "value": value, "unit": unit, "ref_range": ref_range,
+            "ref_range_source": "report" if ref_range else "none", "confidence": 0.97}
+
+
+_DEMO_LAB_REPORT = {
+    "doc_type": "lab_report", "doc_date": "2026-03-14", "prescriber": "Dr. S. Reddy",
+    "medications": [],
+    "labs": [
+        _lab("Hemoglobin", "10.2", "g/dL", "13.0 - 17.0"),
+        _lab("Total Leucocyte Count", "7800", "cumm", "4000 - 11000"),
+        _lab("Neutrophils", "62", "%", "40 - 80"),
+        _lab("Lymphocyte", "30", "%", "20 - 40"),
+        _lab("Eosinophils", "4", "%", "1 - 6"),
+        _lab("Monocytes", "3", "%", "2 - 10"),
+        _lab("Basophils", "1", "%", "< 2"),
+        _lab("Platelet Count", "2.4", "lakhs/cumm", "1.5 - 4.1"),
+        _lab("Total RBC Count", "4.1", "million/cumm", "4.5 - 5.5"),
+        _lab("Hematocrit, HCT", "33", "%", "40 - 50"),
+        _lab("Mean Corpuscular Volume, MCV", "80.5", "fL", "83 - 101"),
+        _lab("Mean Cell Haemoglobin, MCH", "24.9", "pg", "27 - 32"),
+        _lab("Mean Cell Haemoglobin Con, MCHC", "30.9", "g/dL", "31.5 - 34.5"),
+        _lab("Glycated Haemoglobin, HbA1c", "8.2", "%", "4.0 - 5.6"),
+        _lab("Estimated Average Glucose", "189", "mg/dL", None),
+        _lab("Fasting Blood Glucose", "156", "mg/dL", "70 - 100"),
+        _lab("Serum Creatinine", "1.0", "mg/dL", "0.7 - 1.3"),
+    ],
+    "diagnoses": [],
+    "warnings": ["SYNTHETIC DEMO DOCUMENT — FICTIONAL PATIENT. Haemoglobin and red cell indices are "
+                 "below range; HbA1c and fasting glucose are above range. Please correlate clinically."],
+}
+
+
+def _is_lab_report(filename: Optional[str]) -> bool:
+    """Pick the canned document by filename (lab/report/cbc/blood -> lab report, else prescription)."""
+    low = (filename or "").lower()
+    return any(k in low for k in ("lab", "report", "cbc", "blood", "haem", "hema"))
+
+
+def _demo_stub(filename: Optional[str]) -> OcrExtraction:
+    """Canned extraction for the demo deploy, after a short 'reading' pause."""
+    time.sleep(STUB_DELAY_S)
+    spec = _DEMO_LAB_REPORT if _is_lab_report(filename) else _DEMO_PRESCRIPTION
+    return postprocess(OcrExtraction.model_validate(spec))
+# ===== end demo OCR stub ======================================================================
+
+
+def extract(data: bytes, mime: str, filename: Optional[str] = None) -> OcrExtraction:
     """Run vision extraction; without an LLM return an empty extraction with a warning."""
+    if get_settings().ocr_demo_stub:
+        return _demo_stub(filename)
     try:
         ex = llm.generate_json(PROMPT, OcrExtraction, images=[(data, mime)])
     except llm.LLMUnavailable:
@@ -120,9 +191,10 @@ def save_document(session_id: str, data: bytes, mime: str, ex: OcrExtraction,
     return result
 
 
-def process_upload(session_id: str, data: bytes, mime: str) -> OcrResult:
+def process_upload(session_id: str, data: bytes, mime: str,
+                   filename: Optional[str] = None) -> OcrResult:
     """Extract and persist one uploaded document."""
-    return save_document(session_id, data, mime, extract(data, mime))
+    return save_document(session_id, data, mime, extract(data, mime, filename))
 
 
 def list_documents(session_id: str) -> list[dict]:
