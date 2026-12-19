@@ -1,7 +1,7 @@
 /** Contract-shaped mock API (docs/API.md) used when VITE_USE_MOCKS=true and the backend is not ready.
  *  Question text exists in en and hi only (te/ta fall back to English); the real backend has all four. */
 import type {
-  IntakeNextRequest, IntakeNextResponse, IntakeOption, InputType, SessionAlert, SessionOut, TriageResult, TriageReason,
+  IntakeNextRequest, IntakeNextResponse, IntakeOption, InputType, OcrResult, SessionAlert, SessionOut, TriageResult, TriageReason,
 } from "./client";
 import { t, type Lang, type StringKey } from "../i18n/strings";
 
@@ -150,4 +150,31 @@ export function mockSessionAlert(id: string): SessionAlert {
 export function mockAck(alertId: string) {
   for (const s of sessions.values()) if (s.alertId === alertId) s.alertAt = 0;
   return { alert_id: alertId, status: "acknowledged" as const, staff_name: "Kiosk", updated_at: new Date().toISOString() };
+}
+
+/** Mock of POST /api/ocr: a lab report when the file name mentions "lab"/"report", else a prescription with one uncertain dose. */
+export async function mockOcr(file: File): Promise<OcrResult> {
+  await new Promise((r) => setTimeout(r, 1400));
+  const image_url = URL.createObjectURL(file);
+  const isLab = /lab|report|blood/i.test(file.name);
+  if (isLab) {
+    return {
+      doc_id: `doc-${Date.now()}`, doc_type: "lab_report", doc_date: "2026-11-02", prescriber: null, image_url,
+      medications: [], diagnoses: [], warnings: [],
+      labs: [
+        { test: "HbA1c", value: "8.2", unit: "%", ref_range: "4.0-5.6", ref_range_source: "report", abnormal: "high", confidence: 0.96, uncertain: false, bbox: null },
+        { test: "Hemoglobin", value: "10.2", unit: "g/dL", ref_range: "13.0-17.0", ref_range_source: "report", abnormal: "low", confidence: 0.94, uncertain: false, bbox: null },
+        { test: "Creatinine", value: "0.9", unit: "mg/dL", ref_range: "0.7-1.3", ref_range_source: "report", abnormal: "normal", confidence: 0.9, uncertain: false, bbox: null },
+      ],
+    };
+  }
+  return {
+    doc_id: `doc-${Date.now()}`, doc_type: "prescription", doc_date: "2026-10-15", prescriber: "Dr. A. Rao", image_url,
+    medications: [
+      { name: "Metformin", dose: null, frequency: "BD (twice daily)", duration: "30 days", route: "oral", confidence: 0.55, uncertain: true, alternatives: ["500 mg", "850 mg"], bbox: null },
+      { name: "Amlodipine", dose: "5 mg", frequency: "OD (once daily)", duration: "30 days", route: "oral", confidence: 0.92, uncertain: false, alternatives: [], bbox: null },
+    ],
+    labs: [], diagnoses: [{ text: "Type 2 diabetes mellitus", confidence: 0.9, uncertain: false, bbox: null }],
+    warnings: ["Dose of Metformin is hard to read"],
+  };
 }
