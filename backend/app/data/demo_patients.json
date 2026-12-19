@@ -1,1 +1,46 @@
-[]
+{
+  "routine": {
+    "token": "OPD-041",
+    "kiosk_id": "02",
+    "lang": "te",
+    "answers": {
+      "name": "Ravi Kumar", "age": 52, "sex": "M", "complaint": "stomach_pain",
+      "site": "abdomen_lower_right", "onset": "1_3_days", "character": "cramping",
+      "radiation": "no", "associations": ["nausea", "fever"], "time_course": "worsening",
+      "exacerbating_relieving": "Worse after eating, no relief", "severity": 7,
+      "allergies": "none", "current_meds": "scan", "past_history": ["diabetes", "hypertension"],
+      "ayush_mode": "no"
+    },
+    "quotes": [
+      {"field": "complaint", "text": "Naaku three days nunchi kadupu noppi undi, vomiting laga undi", "lang": "te"}
+    ],
+    "documents": [
+      {"file": "ravi_prescription.png", "mime": "image/png", "doc_type": "prescription",
+       "doc_date": "2025-11-12", "prescriber": "Dr. S. Rao",
+       "medications": [
+         {"name": "Metformin", "dose": "500 mg", "frequency": "BD", "duration": "30 days",
+          "route": "oral", "confidence": 0.93, "uncertain": false},
+         {"name": "Amlodipine", "dose": null, "frequency": "OD", "duration": "30 days",
+          "route": "oral", "confidence": 0.45, "uncertain": true, "alternatives": ["2.5 mg", "5 mg"]}
+       ], "labs": [], "diagnoses": [],
+       "warnings": ["Some fields were unreadable or low confidence and are left for the doctor to verify."]},
+      {"file": "ravi_lab_report.png", "mime": "image/png", "doc_type": "lab_report",
+       "doc_date": "2025-12-03", "prescriber": null,
+       "medications": [], "diagnoses": [], "warnings": [],
+       "labs": [
+         {"test": "HbA1c", "value": "8.2", "unit": "%", "ref_range": "4.0-5.6", "confidence": 0.95},
+         {"test": "Hemoglobin", "value": "10.2", "unit": "g/dL", "ref_range": "13.0-17.0", "confidence": 0.94}
+       ]}
+    ]
+  },
+  "emergency": {
+    "token": "OPD-042",
+    "kiosk_id": "03",
+    "lang": "hi",
+    "answers": {"name": "Lakshmi Devi", "age": 61, "sex": "F", "complaint": "chest_pain"},
+    "quotes": [
+      {"field": "complaint", "text": "severe chest pain and I cannot breathe properly", "lang": "en"}
+    ],
+    "documents": []
+  }
+}
