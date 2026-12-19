@@ -11,13 +11,16 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.8-flash"
+    # For services/llm.py to try when the primary Gemini model fails (see ADR-17).
+    gemini_fallback_model: str = "gemini-3.5-flash-lite"
     groq_api_key: str = ""
     groq_model: str = ""
     elevenlabs_api_key: str = ""
     eleven_voice_id: str = ""
-    eleven_stt_model: str = "scribe_v1"
-    eleven_tts_model: str = "eleven_multilingual_v2"
+    # Both list Telugu and Tamil; eleven_multilingual_v2 has no Telugu (ADR-17).
+    eleven_stt_model: str = "scribe_v3"
+    eleven_tts_model: str = "eleven_v4_turbo"
     demo_mode: bool = True
     database_url: str = "medikiosk.db"
     # Built SPA; default is <repo>/frontend/dist (also correct inside the Docker image).

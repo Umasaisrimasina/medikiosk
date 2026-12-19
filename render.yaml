@@ -11,7 +11,9 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-2.5-flash
+        value: gemini-3.8-flash
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.5-flash-lite
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
@@ -21,8 +23,8 @@ services:
       - key: ELEVEN_VOICE_ID
         sync: false
       - key: ELEVEN_STT_MODEL
-        value: scribe_v1
+        value: scribe_v3
       - key: ELEVEN_TTS_MODEL
-        value: eleven_multilingual_v2
+        value: eleven_v4_turbo
       - key: DEMO_MODE
         value: "true"

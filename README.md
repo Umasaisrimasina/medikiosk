@@ -54,10 +54,11 @@ Production-like run: `cd frontend && npm run build`, then start uvicorn from `ba
 
 | Variable | Purpose |
 |---|---|
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini (understanding, OCR vision) |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini (understanding, OCR vision); default `gemini-3.8-flash` |
+| `GEMINI_FALLBACK_MODEL` | Gemini model tried when the primary fails; default `gemini-3.5-flash-lite` |
 | `GROQ_API_KEY`, `GROQ_MODEL` | Optional LLM fallback |
 | `ELEVENLABS_API_KEY`, `ELEVEN_VOICE_ID` | Voice (leave blank to use browser speech) |
-| `ELEVEN_STT_MODEL`, `ELEVEN_TTS_MODEL` | ElevenLabs model IDs (must cover Telugu and Tamil) |
+| `ELEVEN_STT_MODEL`, `ELEVEN_TTS_MODEL` | ElevenLabs model IDs covering Telugu and Tamil; defaults `scribe_v3`, `eleven_v4_turbo` |
 | `DEMO_MODE` | `true` enables the demo loader |
 
 ## Acknowledgements
