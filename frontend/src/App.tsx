@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Voice from "./pages/Voice";
 import Scan from "./pages/Scan";
 import Kiosk from "./pages/Kiosk";
+import Styleguide from "./pages/Styleguide";
 import Done from "./pages/Done";
 import DoctorLayout from "./doctor/DoctorLayout";
 import DoctorQueue from "./pages/DoctorQueue";
@@ -30,6 +31,7 @@ export default function App() {
       <Route path="/voice" element={<Voice />} />
       <Route path="/scan" element={<Scan />} />
       <Route path="/kiosk" element={<Kiosk />} />
+      <Route path="/styleguide" element={<Styleguide />} />
       <Route path="/done" element={<Done />} />
       <Route element={<DoctorLayout />}>
         <Route path="/doctor" element={<DoctorQueue />} />

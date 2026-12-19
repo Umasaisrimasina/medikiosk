@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowDown, ArrowUp, FileUp, ImagePlus } from "lucide-react";
+import { ArrowDown, ArrowUp, Camera, FileUp, ImagePlus } from "lucide-react";
+import { WebcamCapture } from "../components/WebcamCapture";
 import { api, type OcrLab, type OcrMedication, type OcrResult } from "../api/client";
 import { KioskSplit } from "../components/KioskSplit";
 import { Card } from "../components/ui/Card";
@@ -23,6 +24,7 @@ export default function Scan() {
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [cam, setCam] = useState(false);
   const [meds, setMeds] = useState<MedRow[]>([]);
   const [labs, setLabs] = useState<OcrLab[]>([]);
   const [editing, setEditing] = useState<string | null>(null);
@@ -94,6 +96,10 @@ export default function Scan() {
             <PillButton variant="secondary" size="md" icon={<ImagePlus size={20} aria-hidden />} onClick={() => input.current?.click()}>
               {t("chooseFile", lang)}{en("chooseFile") ? ` · ${en("chooseFile")}` : ""}
             </PillButton>
+            <PillButton variant="secondary" size="md" icon={<Camera size={20} aria-hidden />} onClick={() => setCam(true)}>
+              {t("useCamera", lang)}
+            </PillButton>
+            {cam && <WebcamCapture onClose={() => setCam(false)} onCapture={(f) => { setCam(false); void upload(f); }} />}
           </div>
           {failed && <p role="alert" className="mt-3 text-sm font-medium text-emergency">{t("scanFailed", lang)}</p>}
         </Card>
