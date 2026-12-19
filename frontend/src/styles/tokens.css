@@ -14,14 +14,52 @@
   --text-secondary: #6e6460;
   --text-tertiary: #a39a95;
 
+  --on-gradient: #ffffff;
+  --on-gradient-muted: rgba(255, 255, 255, 0.72);
+
+  --accent-indigo: #4f46e5;
+  --accent-magenta: #e636c3;
+  --info-blue: #4a90e2;
+  --heart-red: #ea4235;
+  --med-orange: #f89b51;
+  --success: #12b76a;
+
   --triage-emergency: #d92d20;
   --triage-urgent: #f79009;
   --triage-routine: #12b76a;
 
   --grad-hero: linear-gradient(180deg, #f5504a 0%, #fa7544 34%, #f89b51 62%, #fcddb8 88%, #fef2f1 100%);
+  --grad-screen: linear-gradient(180deg, #fa6345 0%, #fa8a4a 22%, #f8b072 42%, #fdebdd 60%, #fef2f1 100%);
+  --grad-voice: linear-gradient(170deg, #f5504a 0%, #f98a3e 38%, #f7b567 70%, #fbe6cf 100%);
+  --grad-card-warm: linear-gradient(180deg, #ffe3d2 0%, #ffffff 45%);
+  --grad-icon-med: linear-gradient(145deg, #f5504a 0%, #f89b51 100%);
   --grad-ink: linear-gradient(180deg, #3a1408 0%, #200c04 100%);
 
   --shadow-card: 0 1px 2px rgba(32, 12, 4, 0.04), 0 8px 24px rgba(32, 12, 4, 0.06);
   --shadow-float: 0 12px 32px rgba(32, 12, 4, 0.14);
   --shadow-cta: 0 8px 20px rgba(234, 66, 53, 0.32);
+}
+
+/* Spacing scale (px): 4 8 12 16 20 24 32 40 56 */
+:root {
+  --radius-card: 22px;
+  --radius-card-lg: 32px;
+  --radius-tile: 16px;
+  --radius-cta: 22px;
+  --radius-input-bar: 22px;
+}
+
+/* Focus ring: 2px red outline, offset 2px (Design.md section 7.6) */
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion: stop pulses and loops */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
