@@ -35,6 +35,7 @@ export default {
         "icon-med": "var(--grad-icon-med)",
         "grad-ink": "var(--grad-ink)",
       },
+      screens: { kiosk: "1024px" },
       borderRadius: { card: "22px", "card-lg": "32px", tile: "16px", cta: "22px", "input-bar": "22px" },
       boxShadow: {
         card: "var(--shadow-card)",
