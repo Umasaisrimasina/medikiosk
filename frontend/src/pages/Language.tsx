@@ -1,27 +1,27 @@
 import { useNavigate } from "react-router-dom";
-import { Page } from "../components/ui/Page";
+import { KioskSplit } from "../components/KioskSplit";
+import { LanguageCards } from "../components/LanguageCards";
+import { Disclaimer } from "../components/ui/Disclaimer";
+import { Logo } from "../components/ui/Logo";
 import { useLang } from "../LangContext";
-import { LANGS, t, type Lang } from "../i18n/strings";
+import { t } from "../i18n/strings";
 
-const NAMES: Record<Lang, string> = { en: "English", hi: "हिन्दी", te: "తెలుగు", ta: "தமிழ்" };
-
-/** Route "/language": four big language cards (placeholder). */
+/** Route "/language": language choice as its own screen (used below 1024px, where Welcome is crowded). */
 export default function Language() {
-  const { lang, setLang } = useLang();
+  const { lang, sessionId } = useLang();
   const nav = useNavigate();
+  const left = (
+    <>
+      <Logo tone="white" size={32} wordmark />
+      <h1 className="text-[36px] font-bold leading-tight text-white">{t("chooseLanguage", lang)}</h1>
+    </>
+  );
   return (
-    <Page title={t("chooseLanguage", lang)}>
-      <div className="grid grid-cols-2 gap-4">
-        {LANGS.map((l) => (
-          <button
-            key={l}
-            onClick={() => { setLang(l); nav("/kiosk"); }}
-            className="min-h-16 rounded-card bg-surface-muted p-8 text-2xl font-semibold"
-          >
-            {NAMES[l]}
-          </button>
-        ))}
+    <KioskSplit left={left}>
+      <div className="w-full max-w-[680px] space-y-4">
+        <LanguageCards onPick={() => nav(sessionId ? "/home" : "/")} />
+        <Disclaimer />
       </div>
-    </Page>
+    </KioskSplit>
   );
 }
