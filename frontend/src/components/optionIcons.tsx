@@ -1,12 +1,12 @@
 import {
-  Activity, ArrowDown, Ban, Bandage, Brain, Calendar, CalendarDays, CalendarRange, Check, Circle, CircleDot, Cloud, Droplet,
+  Activity, ArrowDown, BatteryFull, BatteryLow, BatteryMedium, Ban, Bandage, Brain, Calendar, CalendarDays, CalendarRange, Check, Circle, CircleDot, Cloud, Droplet,
   Droplets, Ellipsis, Flame, Footprints, Frown, Gauge, Hand, Heart, HeartPulse, MessageCircleWarning, Minus, Rotate3d,
   ScanLine, Snowflake, Sun, Thermometer, TrendingUp, User, UserRound, Users, Waves, Wind, X, Zap, Mic, HelpCircle,
   type LucideIcon,
 } from "lucide-react";
 
 const MAP: Record<string, LucideIcon> = {
-  activity: Activity, "arrow-down": ArrowDown, ban: Ban, bandage: Bandage, brain: Brain, calendar: Calendar,
+  "battery-full": BatteryFull, "battery-low": BatteryLow, "battery-medium": BatteryMedium, activity: Activity, "arrow-down": ArrowDown, ban: Ban, bandage: Bandage, brain: Brain, calendar: Calendar,
   "calendar-days": CalendarDays, "calendar-range": CalendarRange, check: Check, circle: Circle, "circle-dot": CircleDot,
   cloud: Cloud, droplet: Droplet, droplets: Droplets, ellipsis: Ellipsis, flame: Flame, footprints: Footprints, frown: Frown,
   gauge: Gauge, hand: Hand, heart: Heart, "heart-pulse": HeartPulse, "message-circle-warning": MessageCircleWarning,
