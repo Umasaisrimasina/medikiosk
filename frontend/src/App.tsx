@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import { EmergencyHost } from "./emergency/EmergencyHost";
 import Welcome from "./pages/Welcome";
 import Language from "./pages/Language";
 import Home from "./pages/Home";
@@ -12,6 +13,7 @@ import DoctorPatient from "./pages/DoctorPatient";
 /** Route table: kiosk flow and doctor dashboard. */
 export default function App() {
   return (
+    <>
     <Routes>
       <Route path="/" element={<Welcome />} />
       <Route path="/language" element={<Language />} />
@@ -23,5 +25,7 @@ export default function App() {
       <Route path="/doctor" element={<DoctorQueue />} />
       <Route path="/doctor/:id" element={<DoctorPatient />} />
     </Routes>
+    <EmergencyHost />
+    </>
   );
 }
