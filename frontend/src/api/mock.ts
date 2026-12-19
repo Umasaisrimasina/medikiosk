@@ -3,6 +3,7 @@
 import type {
   IntakeNextRequest, IntakeNextResponse, IntakeOption, InputType, OcrResult, SessionAlert, SessionOut, TriageResult, TriageReason,
 } from "./client";
+import { mockAlertStatus, mockAckAlert, raiseMockAlert } from "./mockDoctor";
 import { t, type Lang, type StringKey } from "../i18n/strings";
 
 interface MockQ {
@@ -56,7 +57,7 @@ const BANK: MockQ[] = [
     { value: "thyroid", icon: "activity", en: "Thyroid", hi: "थायरॉइड" }, { value: "none", icon: "ban", en: "None", hi: "कोई नहीं" }] },
 ];
 
-interface Sess { token: string; answered: Set<string>; filled: Set<string>; alertId: string | null; alertAt: number }
+interface Sess { token: string; answered: Set<string>; filled: Set<string>; alertId: string | null; alertAt: number; name?: string }
 const sessions = new Map<string, Sess>();
 const ACK_AFTER_MS = 6000;
 
@@ -122,8 +123,12 @@ export function mockIntakeNext(req: IntakeNextRequest): IntakeNextResponse {
     const tr = mockTriage(text, req.lang);
     if (tr.red_flag) {
       red = tr;
-      if (!sess.alertId) { sess.alertId = `al-${Date.now()}`; sess.alertAt = Date.now(); }
+      if (!sess.alertId) {
+        sess.alertId = `al-${Date.now()}`; sess.alertAt = Date.now();
+        raiseMockAlert(sess.alertId, req.session_id, sess.token, tr.reasons, sess.name);
+      }
     }
+    if (q?.id === "name" && req.answer_text) sess.name = req.answer_text;
     if (q) { sess.answered.add(q.id); sess.filled.add(q.field); }
     if (req.answer_text) {
       filled = slotFill(req.answer_text, sess);
@@ -138,17 +143,20 @@ export function mockIntakeNext(req: IntakeNextRequest): IntakeNextResponse {
   return build(next, sess, req.lang, red, filled);
 }
 
-/** Mock of GET /api/session/{id}/alert: flips to acknowledged a few seconds after the alert was raised. */
+/** Mock of GET /api/session/{id}/alert: follows the dashboard's ack/resolve; self-acknowledges after a few seconds if nobody does. */
 export function mockSessionAlert(id: string): SessionAlert {
   const s = sessions.get(id);
   if (!s?.alertId) return { alert_id: null, status: "none" };
-  const acked = Date.now() - s.alertAt > ACK_AFTER_MS;
+  const bus = mockAlertStatus(s.alertId);
+  if (bus === "resolved") return { alert_id: s.alertId, level: "emergency", status: "resolved" };
+  const acked = bus === "acknowledged" || Date.now() - s.alertAt > ACK_AFTER_MS;
   return { alert_id: s.alertId, level: "emergency", status: acked ? "acknowledged" : "awaiting_ack", staff_name: acked ? "Nurse Priya" : null };
 }
 
 /** Mock of POST /api/alerts/{id}/ack (kiosk fallback long-press). */
 export function mockAck(alertId: string) {
   for (const s of sessions.values()) if (s.alertId === alertId) s.alertAt = 0;
+  mockAckAlert(alertId, "Kiosk");
   return { alert_id: alertId, status: "acknowledged" as const, staff_name: "Kiosk", updated_at: new Date().toISOString() };
 }
 
