@@ -97,3 +97,9 @@ Each ADR: Context · Decision · Alternatives · Consequences. Kept short on pur
 - **Decision:** Reuse only the **style** (warm gradients, white cards, orb, timeline); build our own **MediKiosk** wordmark + mark; never use the name "Connectome", its logo or its screenshots. Credit the shot in README → Acknowledgements.
 - **Alternatives:** Copy the brand (IP/ethics problem); unrelated design (loses the polished look).
 - **Consequences:** Distinct, original brand with an honest acknowledgement; no IP issue on a public submission.
+
+## ADR-17 — Model IDs: gemini-3.8-flash, scribe_v3, eleven_v4_turbo
+- **Context:** The scaffold defaulted to `gemini-2.5-flash`, `scribe_v1` and `eleven_multilingual_v2`. The ElevenLabs model docs list 29 languages for Multilingual v2, including Tamil but **not Telugu**, so Telugu prompts would not be spoken by live TTS.
+- **Decision:** `GEMINI_MODEL=gemini-3.8-flash` with `GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite` (for `services/llm.py` to try before its deterministic fallback); `ELEVEN_STT_MODEL=scribe_v3`; `ELEVEN_TTS_MODEL=eleven_v4_turbo`. The v4 family and Scribe v3 list both Telugu (te) and Tamil (ta).
+- **Alternatives:** Keep `eleven_multilingual_v2` (no Telugu); `eleven_v4` (more expressive, slower than turbo for live kiosk prompts); `scribe_v2` (previous generation).
+- **Consequences:** All four kiosk languages get live STT and TTS. IDs stay env-configurable, so a renamed or rate-limited model is a config change, not a code change.
