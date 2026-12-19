@@ -101,6 +101,15 @@ def test_ayush_block():
     assert a["for_physician"] == ["sara", "samhanana", "sattva", "vikriti"]
 
 
+def test_regenerate_keeps_physician_ayush_notes():
+    sid = make_patient(ayush_mode="yes", height_cm=170, weight_kg=74)
+    summary = client.post(f"/api/summary/{sid}", json={}).json()
+    summary["ayush"]["for_physician"] = ["sara: Pravara", "sattva: Madhyama"]
+    client.put(f"/api/summary/{sid}", json=summary)
+    regenerated = client.post(f"/api/summary/{sid}", json={}).json()
+    assert regenerated["ayush"]["for_physician"] == ["sara: Pravara", "sattva: Madhyama"]
+
+
 def test_queue_orders_emergency_urgent_oldest():
     routine = make_patient()
     urgent = make_patient()

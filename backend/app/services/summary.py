@@ -227,12 +227,16 @@ def generate(session_id: str) -> Summary:
     docs = ocr_service.list_documents(session_id)
     patient = _patient(session, fields)
     previous = _saved(session_id)
+    ayush = _ayush(fields, patient.age)
+    # Keep any physician-entered for_physician notes (e.g. "sara: Pravara") across regeneration.
+    if previous:
+        ayush.for_physician = previous.ayush.for_physician
     summary = Summary(
         patient=patient, chief_complaint=chief_complaint_text(fields),
         duration=duration_text(fields), hpi_socrates=_hpi(fields),
         red_flags=_red_flags(session_id), current_medications=_medications(fields, docs),
         allergies=as_list(fields.get("allergies")), past_history=as_list(fields.get("past_history")),
-        abnormal_reports=_abnormal_reports(docs), ayush=_ayush(fields, patient.age),
+        abnormal_reports=_abnormal_reports(docs), ayush=ayush,
         clinical_observations=previous.clinical_observations if previous else "",
         generated_at=sessions.now_iso())
     _apply_narrative(summary, _quote_candidates(session_id))
