@@ -14,6 +14,8 @@ import { PillButton } from "../components/ui/PillButton";
 import { ProgressBar } from "../components/ui/ProgressBar";
 import { QuestionCard } from "../components/ui/QuestionCard";
 import { VoiceOrb } from "../components/ui/VoiceOrb";
+import { MicButton } from "../components/MicButton";
+import { useListener } from "../voice/useListener";
 import { useIntake } from "../IntakeContext";
 import { useLang } from "../LangContext";
 import { t, type StringKey } from "../i18n/strings";
@@ -53,6 +55,7 @@ export default function Kiosk() {
   const [pain, setPain] = useState<number | null>(null);
   const [text, setText] = useState("");
   const qid = current?.question_id ?? null;
+  const mic = useListener(lang, (s) => setText((prev) => `${prev} ${s}`.trim()), { spaceBar: current?.input_type === "free_text" });
 
   useEffect(() => { if (!sessionId) nav("/", { replace: true }); else void begin(); }, [sessionId, begin, nav]);
   useEffect(() => { setChoice([]); setPain(null); setText(""); }, [qid]);
@@ -123,7 +126,11 @@ export default function Kiosk() {
       <div className="space-y-3">
         <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} placeholder={t("typeHere", lang)} aria-label={current.question_text ?? ""}
           className="w-full rounded-tile border border-line bg-surface p-4 text-xl text-ink shadow-card" />
-        <PillButton variant="chip" onClick={() => setText(t("noneAnswer", lang))}>{t("noneAnswer", lang)}</PillButton>
+        <div className="flex items-center gap-3">
+          <MicButton state={mic.state} label={t("holdMic", lang)} size={56} onStart={() => void mic.start()} onStop={() => void mic.stop()} />
+          <PillButton variant="chip" onClick={() => setText(t("noneAnswer", lang))}>{t("noneAnswer", lang)}</PillButton>
+          <span className="text-sm text-text-secondary">{mic.state === "listening" ? mic.interim || t("listening", lang) : t("holdToTalk", lang)}</span>
+        </div>
       </div>
     );
   }
