@@ -14,7 +14,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel
 
 from ..models import IntakeNextResponse, IntakeOption
-from . import llm, sessions
+from . import followups, llm, sessions
 from .audio_files import audio_url
 
 log = logging.getLogger(__name__)
@@ -193,6 +193,11 @@ def process_answer(session_id: str, lang: str, question_id: Optional[str], answe
     """Store one answer (slot-filling when it is free text). Returns the fields filled by the LLM/tap."""
     if question_id is None:
         return []
+    if followups.is_followup_id(question_id):  # adaptive follow-up: store as said, no slot-filling
+        value = answer_value if answer_value not in (None, "") else (answer_text or "").strip() or None
+        sessions.save_answer(session_id, question_id, question_id, value, (answer_text or "").strip() or None,
+                             lang, input_mode)
+        return [question_id]
     question = get_question(question_id)
     field = question["field"] if question else question_id
     fields = sessions.get_fields(session_id)
