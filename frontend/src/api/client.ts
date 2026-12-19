@@ -1,6 +1,6 @@
 /** Typed API client matching docs/API.md exactly. Same origin, so paths are relative. */
 import type { Lang } from "../i18n/strings";
-import { mockAckAlert, mockQueue, mockResolveAlert, mockSubscribeAlerts } from "./mockDoctor";
+import { mockAckAlert, mockFhir, mockGenerateSummary, mockQueue, mockSaveSummary, mockTimeline, mockValidateFhir, mockResolveAlert, mockSubscribeAlerts } from "./mockDoctor";
 import { mockAck, mockCreateSession, mockIntakeNext, mockOcr, mockSessionAlert, mockTriage } from "./mock";
 
 export type TriageLevel = "emergency" | "urgent" | "none";
@@ -217,6 +217,11 @@ const mockApi: typeof realApi = {
   ackAlert: async (id, staff) => (staff ? mockAckAlert(id, staff) : mockAck(id)),
   resolveAlert: async (id) => mockResolveAlert(id),
   queue: async () => mockQueue(),
+  timeline: async (id) => mockTimeline(id),
+  generateSummary: async (id) => mockGenerateSummary(id),
+  saveSummary: async (id, summary) => mockSaveSummary(id, summary),
+  fhir: async (id) => mockFhir(id),
+  validateFhir: async () => mockValidateFhir(),
   subscribeAlerts: (cb) => mockSubscribeAlerts(cb),
   stt: async () => ({ text: "", language_detected: null, provider: "none" }),
   tts: async () => null,
