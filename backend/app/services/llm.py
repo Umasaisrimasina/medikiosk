@@ -98,6 +98,9 @@ def generate_json(prompt: str, schema: type[T], images: Optional[list[Image]] = 
             try:
                 return _run_once(provider, model, prompt, schema, images)
             except Exception as exc:  # noqa: BLE001 - any failure means "try the next option"
-                log.warning("llm %s/%s attempt %d failed: %s", provider, model, attempt + 1,
-                            type(exc).__name__)
+                # Include the HTTP status/message so a key/quota issue (403/429) is distinguishable
+                # from a transient provider outage (500/503). Never logs the prompt.
+                code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                log.warning("llm %s/%s attempt %d failed: %s %s %s", provider, model, attempt + 1,
+                            type(exc).__name__, code or "", str(exc)[:200])
     raise LLMUnavailable("all LLM attempts failed")
