@@ -1,5 +1,6 @@
 """Application settings, read from environment variables (never hardcode secrets)."""
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -19,7 +20,8 @@ class Settings(BaseSettings):
     eleven_tts_model: str = "eleven_multilingual_v2"
     demo_mode: bool = True
     database_url: str = "medikiosk.db"
-    static_dir: str = "frontend/dist"
+    # Built SPA; default is <repo>/frontend/dist (also correct inside the Docker image).
+    static_dir: str = str(Path(__file__).resolve().parents[2] / "frontend" / "dist")
 
     @property
     def llm_configured(self) -> bool:

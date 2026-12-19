@@ -55,3 +55,18 @@ def test_alerts_voice_demo():
     assert client.post("/api/tts", json={"text": "hi", "lang": "en"}).status_code == 503
     assert client.post("/api/demo/load?patient=routine").status_code == 200
     assert client.post("/api/demo/load?patient=x").status_code == 400
+
+
+def test_spa_fallback(tmp_path, monkeypatch):
+    """With a built SPA present, unknown paths serve index.html and /api typos stay 404."""
+    from fastapi import FastAPI
+
+    import app.main as main
+
+    (tmp_path / "index.html").write_text("<html>spa</html>")
+    fresh = FastAPI()
+    monkeypatch.setattr(main, "app", fresh)
+    main._mount_spa(tmp_path)
+    c = TestClient(fresh)
+    assert "spa" in c.get("/doctor/123").text
+    assert c.get("/api/nope").status_code == 404
