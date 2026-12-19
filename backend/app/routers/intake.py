@@ -4,7 +4,7 @@ from typing import Optional
 from fastapi import APIRouter
 
 from ..models import IntakeNextRequest, IntakeNextResponse, TriageResult
-from ..services import alerts_bus, redflags, sessions, socrates
+from ..services import alerts_bus, followups, redflags, sessions, socrates
 
 router = APIRouter(prefix="/api/intake", tags=["intake"])
 
@@ -51,6 +51,12 @@ def intake_next(body: IntakeNextRequest) -> IntakeNextResponse:
         alerts_bus.raise_alert(body.session_id, escalated)
         triage = escalated
     fields = sessions.get_fields(body.session_id)
-    resp = socrates.build_response(socrates.next_question(fields), fields, body.lang, filled)
+    nxt = socrates.next_question(fields)
+    if nxt is None or nxt.get("group") == "ayush":  # backbone finished: at most 2 LLM follow-ups
+        follow = followups.next_followup(body.session_id, body.lang, fields)
+        if follow is not None:
+            follow.filled_fields, follow.red_flag = filled, triage
+            return follow
+    resp = socrates.build_response(nxt, fields, body.lang, filled)
     resp.red_flag = triage
     return resp

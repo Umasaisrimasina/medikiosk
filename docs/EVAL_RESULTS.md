@@ -8,6 +8,8 @@ these are synthetic, so they can be committed).
 ---
 
 ## 1. Noisy-OPD Indian-accent ASR (WER + capture accuracy)
+**Run status:** NOT RUN. No clips or ground-truth CSV exist in `data/eval/asr/` yet, so no ASR measurements were taken. `TBD` means not measured. Run `python scripts/eval_asr.py --write-doc` once clips are added.
+
 *Produced by `scripts/eval_asr.py` over team-recorded clips in `data/eval/asr/` vs a ground-truth CSV
 (each phrase recorded once quietly and once with hospital background noise, with exact transcripts).*
 
@@ -29,6 +31,8 @@ the utterance, which matters more than raw WER for intake. Record provider (elev
 ---
 
 ## 2. Handwritten Rx + lab OCR (field precision / recall)
+**Run status:** NOT RUN. No fake prescriptions or ground-truth JSON exist in `data/eval/ocr/` yet, so no OCR measurements were taken. `TBD` means not measured. Run `python scripts/eval_ocr.py --write-doc` once they are added.
+
 *Produced by `scripts/eval_ocr.py` comparing `/api/ocr` output to ground-truth JSON in `data/eval/ocr/` for the
 fake prescriptions and lab report.*
 
@@ -49,6 +53,8 @@ the no-guess behaviour is correct. Record how many fields were correctly marked 
 ---
 
 ## 3. FHIR R4 validation
+**Run status:** NOT RUN as a table. The pytest suite validates both demo bundles with `fhir.resources` (`backend/tests/test_fhir_demo.py`), but per-resource counts have not been recorded here.
+
 *Produced by `GET /api/fhir/{session_id}/validate` (and pytest) using `fhir.resources` R4 models on both demo
 patients' bundles.*
 
