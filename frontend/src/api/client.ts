@@ -1,5 +1,6 @@
 /** Typed API client matching docs/API.md exactly. Same origin, so paths are relative. */
 import type { Lang } from "../i18n/strings";
+import { mockAck, mockCreateSession, mockIntakeNext, mockSessionAlert, mockTriage } from "./mock";
 
 export type TriageLevel = "emergency" | "urgent" | "none";
 export type InputType =
@@ -154,7 +155,7 @@ const json = (method: string, body?: unknown): RequestInit => ({
   body: body === undefined ? undefined : JSON.stringify(body),
 });
 
-export const api = {
+const realApi = {
   health: () => request<Health>("/api/health"),
   createSession: (kiosk_id?: string) => request<SessionOut>("/api/session", json("POST", { kiosk_id })),
   deleteSession: (id: string) => request<{ ok: boolean; deleted: Record<string, number> }>(`/api/session/${id}`, { method: "DELETE" }),
@@ -199,3 +200,22 @@ export const api = {
     return () => es.close();
   },
 };
+
+/** True when VITE_USE_MOCKS=true: contract-shaped mocks replace the endpoints the kiosk flow needs. */
+export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
+
+const mockApi: typeof realApi = {
+  ...realApi,
+  createSession: async () => mockCreateSession(),
+  deleteSession: async () => ({ ok: true, deleted: {} }),
+  consent: async () => ({ ok: true, consent_id: "mock-consent", timestamp: new Date().toISOString() }),
+  intakeNext: async (body) => mockIntakeNext(body),
+  triage: async (text, lang) => mockTriage(text, lang),
+  sessionAlert: async (id) => mockSessionAlert(id),
+  ackAlert: async (id) => mockAck(id),
+  stt: async () => ({ text: "", language_detected: null, provider: "none" }),
+  tts: async () => null,
+};
+
+/** The API used by the app: the real client, or mocks when VITE_USE_MOCKS=true. */
+export const api: typeof realApi = USE_MOCKS ? mockApi : realApi;
