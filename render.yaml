@@ -28,3 +28,6 @@ services:
         value: eleven_v4_turbo
       - key: DEMO_MODE
         value: "true"
+      # Never ship the frontend contract mocks in a deployed build.
+      - key: VITE_USE_MOCKS
+        value: "false"

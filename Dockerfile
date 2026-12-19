@@ -1,6 +1,8 @@
 # Stage 1: build the React SPA
 FROM node:20 AS frontend
 WORKDIR /build/frontend
+# Production bundle must never ship the contract mocks (see client.ts USE_MOCKS).
+ENV VITE_USE_MOCKS=false
 COPY frontend/package*.json ./
 RUN npm install
 COPY frontend/ ./
