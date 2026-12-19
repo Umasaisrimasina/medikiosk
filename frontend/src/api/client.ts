@@ -230,6 +230,7 @@ const mockApi: typeof realApi = {
   subscribeAlerts: (cb) => mockSubscribeAlerts(cb),
   stt: async () => ({ text: "", language_detected: null, provider: "none" }),
   tts: async () => null,
+  loadDemo: async (patient) => ({ session_id: patient === "routine" ? "demo-routine" : "demo-emergency" }),
 };
 
 /** The API used by the app: the real client, or mocks when VITE_USE_MOCKS=true. */
