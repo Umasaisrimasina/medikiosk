@@ -1,0 +1,27 @@
+/* Design tokens (docs/Design.md section 2). Components must use these, never raw hex. */
+:root {
+  --ink: #200c04;
+  --dark-red: #a72d23;
+  --red: #ea4235;
+  --orange: #fa7544;
+  --apricot: #f89b51;
+  --blush: #fef2f1;
+
+  --surface: #ffffff;
+  --surface-muted: #f6f4f2;
+  --line: #ede7e3;
+  --text-primary: #200c04;
+  --text-secondary: #6e6460;
+  --text-tertiary: #a39a95;
+
+  --triage-emergency: #d92d20;
+  --triage-urgent: #f79009;
+  --triage-routine: #12b76a;
+
+  --grad-hero: linear-gradient(180deg, #f5504a 0%, #fa7544 34%, #f89b51 62%, #fcddb8 88%, #fef2f1 100%);
+  --grad-ink: linear-gradient(180deg, #3a1408 0%, #200c04 100%);
+
+  --shadow-card: 0 1px 2px rgba(32, 12, 4, 0.04), 0 8px 24px rgba(32, 12, 4, 0.06);
+  --shadow-float: 0 12px 32px rgba(32, 12, 4, 0.14);
+  --shadow-cta: 0 8px 20px rgba(234, 66, 53, 0.32);
+}
