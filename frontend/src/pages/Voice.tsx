@@ -33,7 +33,11 @@ export default function Voice() {
   const say = () => {
     if (!current?.question_text) return;
     setSpeaking(true);
-    void speak(current.question_text, lang, current.question_audio_url).finally(() => setSpeaking(false));
+    // Speak the warm acknowledgement before the question. The pre-rendered audio is question-only,
+    // so skip it when there is an ack and let TTS voice the whole line.
+    const line = current.ack ? `${current.ack} ${current.question_text}` : current.question_text;
+    const audio = current.ack ? undefined : current.question_audio_url ?? undefined;
+    void speak(line, lang, audio).finally(() => setSpeaking(false));
   };
   useEffect(() => {
     if (!current?.question_id || current.question_id === lastQ.current) return;

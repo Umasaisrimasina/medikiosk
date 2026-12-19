@@ -145,6 +145,9 @@ export default function Kiosk() {
       <div className="w-full max-w-[680px] space-y-3">
         <div className="rounded-full bg-ink/10"><ProgressBar value={current?.progress ?? 0} /></div>
         <FilledChips fields={filled} />
+        {current?.ack && !error && (
+          <p className="text-center text-base font-medium text-brand">{current.ack}</p>
+        )}
         {error && (
           <p role="alert" className="text-center text-sm font-semibold text-emergency">
             {t("errorGeneric", lang)} <button type="button" className="underline" onClick={retry}>{t("retry", lang)}</button>

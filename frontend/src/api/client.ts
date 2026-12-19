@@ -46,6 +46,8 @@ export interface IntakeNextResponse {
   progress: number;
   done: boolean;
   red_flag: TriageResult | null;
+  /** Warm acknowledgement of the previous answer, shown/spoken before this question. */
+  ack?: string | null;
 }
 
 export interface OcrMedication {
