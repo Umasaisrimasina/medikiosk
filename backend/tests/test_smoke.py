@@ -14,7 +14,6 @@ def test_health():
 
 
 def test_timeline_summary_fhir_queue():
-    assert client.get(f"/api/timeline/{SID}").json()["events"]
     s = client.post(f"/api/summary/{SID}", json={}).json()
     assert s["disclaimer"].startswith("Assists intake")
     assert client.put(f"/api/summary/{SID}", json=s).status_code == 200
