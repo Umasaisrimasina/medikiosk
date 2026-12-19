@@ -32,7 +32,8 @@ const STEPS: { key: StringKey; ids: string[] }[] = [
   { key: "stepTiming", ids: ["time_course"] },
   { key: "stepRelieving", ids: ["exacerbating_relieving"] },
   { key: "stepSeverity", ids: ["severity"] },
-  { key: "stepHistory", ids: ["allergies", "current_meds", "past_history", "ayush_mode"] },
+  { key: "stepHistory", ids: ["allergies", "current_meds", "past_history"] },
+  { key: "stepAyush", ids: ["ayush_mode", "appetite", "digestion", "energy", "food_habits", "height_cm", "weight_kg", "prakriti_build", "prakriti_heat", "prakriti_sleep", "prakriti_hunger"] },
 ];
 
 /** Icon per question, as in Design.md 4.9 (map-pin for site, clock for onset, activity for character...). */

@@ -13,7 +13,7 @@ const ROWS: { field: keyof Socrates; key: StringKey }[] = [
 ];
 
 /** One labelled row: click to edit, Enter to save, Escape to cancel. */
-function EditableRow({ label, value, onSave }: { label: string; value: string; onSave: (v: string) => void }) {
+export function EditableRow({ label, value, onSave }: { label: string; value: string; onSave: (v: string) => void }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const commit = () => { setEditing(false); if (draft !== value) onSave(draft); };

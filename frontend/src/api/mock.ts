@@ -3,11 +3,12 @@
 import type {
   IntakeNextRequest, IntakeNextResponse, IntakeOption, InputType, OcrResult, SessionAlert, SessionOut, TriageResult, TriageReason,
 } from "./client";
+import { registerMockDoc } from "./mockDocs";
 import { mockAlertStatus, mockAckAlert, raiseMockAlert } from "./mockDoctor";
 import { t, type Lang, type StringKey } from "../i18n/strings";
 
 interface MockQ {
-  id: string; field: string; type: InputType; en: string; hi: string;
+  id: string; field: string; type: InputType; en: string; hi: string; ifYes?: boolean;
   options?: { value: string; icon: string; en: string; hi: string }[];
 }
 
@@ -55,9 +56,19 @@ const BANK: MockQ[] = [
     { value: "diabetes", icon: "droplet", en: "Diabetes", hi: "मधुमेह" }, { value: "hypertension", icon: "gauge", en: "High BP", hi: "ब्लड प्रेशर" },
     { value: "heart_disease", icon: "heart-pulse", en: "Heart disease", hi: "हृदय रोग" }, { value: "asthma", icon: "wind", en: "Asthma", hi: "दमा" },
     { value: "thyroid", icon: "activity", en: "Thyroid", hi: "थायरॉइड" }, { value: "none", icon: "ban", en: "None", hi: "कोई नहीं" }] },
+  { id: "ayush_mode", field: "ayush_mode", type: "yes_no", en: "Would you like to answer a few optional AYUSH questions?", hi: "क्या आप कुछ वैकल्पिक आयुष प्रश्नों के उत्तर देना चाहेंगे?", options: yn },
+  { id: "appetite", field: "ahara_shakti", type: "choice", en: "How is your appetite?", hi: "आपकी भूख कैसी है?", ifYes: true, options: [
+    { value: "low", icon: "battery-low", en: "Low", hi: "कम" }, { value: "moderate", icon: "battery-medium", en: "Moderate", hi: "ठीक-ठाक" },
+    { value: "high", icon: "battery-full", en: "High", hi: "ज़्यादा" }] },
+  { id: "energy", field: "vyayama_shakti", type: "choice", en: "How easily do you get tired?", hi: "आप कितनी जल्दी थक जाते हैं?", ifYes: true, options: [
+    { value: "easily", icon: "battery-low", en: "Very easily", hi: "बहुत जल्दी" }, { value: "sometimes", icon: "battery-medium", en: "Sometimes", hi: "कभी-कभी" },
+    { value: "rarely", icon: "battery-full", en: "Rarely", hi: "कम ही" }] },
+  { id: "food_habits", field: "satmya", type: "free_text", en: "What do you usually eat? Anything that does not suit you?", hi: "आप आमतौर पर क्या खाते हैं? कुछ जो आपको सूट नहीं करता?", ifYes: true },
+  { id: "height_cm", field: "height_cm", type: "number", en: "How tall are you? (in cm)", hi: "आपकी लंबाई कितनी है? (सेमी में)", ifYes: true },
+  { id: "weight_kg", field: "weight_kg", type: "number", en: "What is your weight? (in kg)", hi: "आपका वज़न कितना है? (किलो में)", ifYes: true },
 ];
 
-interface Sess { token: string; answered: Set<string>; filled: Set<string>; alertId: string | null; alertAt: number; name?: string }
+interface Sess { ayush?: boolean; token: string; answered: Set<string>; filled: Set<string>; alertId: string | null; alertAt: number; name?: string }
 const sessions = new Map<string, Sess>();
 const ACK_AFTER_MS = 6000;
 
@@ -87,7 +98,7 @@ function build(q: MockQ, s: Sess, lang: Lang, red: TriageResult | null, filled: 
   return {
     question_id: q.id, field: q.field, question_text: lang === "hi" ? q.hi : q.en, question_audio_url: null,
     is_followup: false, input_type: q.type, options, filled_fields: filled,
-    progress: s.answered.size / BANK.length, done: false, red_flag: red,
+    progress: Math.min(1, s.answered.size / (BANK.length - (s.ayush ? 0 : 5))), done: false, red_flag: red,
   };
 }
 
@@ -129,13 +140,14 @@ export function mockIntakeNext(req: IntakeNextRequest): IntakeNextResponse {
       }
     }
     if (q?.id === "name" && req.answer_text) sess.name = req.answer_text;
+    if (q?.id === "ayush_mode") sess.ayush = req.answer_value === "yes";
     if (q) { sess.answered.add(q.id); sess.filled.add(q.field); }
     if (req.answer_text) {
       filled = slotFill(req.answer_text, sess);
       BANK.filter((b) => sess.filled.has(b.field)).forEach((b) => sess.answered.add(b.id));
     }
   }
-  const next = BANK.find((b) => !sess.answered.has(b.id));
+  const next = BANK.find((b) => !sess.answered.has(b.id) && (!b.ifYes || sess.ayush));
   if (!next) {
     return { question_id: null, field: null, question_text: null, question_audio_url: null, is_followup: false,
       input_type: null, options: [], filled_fields: filled, progress: 1, done: true, red_flag: red };
@@ -161,11 +173,17 @@ export function mockAck(alertId: string) {
 }
 
 /** Mock of POST /api/ocr: a lab report when the file name mentions "lab"/"report", else a prescription with one uncertain dose. */
-export async function mockOcr(file: File): Promise<OcrResult> {
+export async function mockOcr(file: File, sessionId = ""): Promise<OcrResult> {
   await new Promise((r) => setTimeout(r, 1400));
   const image_url = URL.createObjectURL(file);
   const isLab = /lab|report|blood/i.test(file.name);
-  if (isLab) {
+  const result = isLab ? labResult(image_url) : rxResult(image_url);
+  registerMockDoc(sessionId, result);
+  return result;
+}
+
+function labResult(image_url: string): OcrResult {
+  {
     return {
       doc_id: `doc-${Date.now()}`, doc_type: "lab_report", doc_date: "2026-11-02", prescriber: null, image_url,
       medications: [], diagnoses: [], warnings: [],
@@ -176,6 +194,9 @@ export async function mockOcr(file: File): Promise<OcrResult> {
       ],
     };
   }
+}
+
+function rxResult(image_url: string): OcrResult {
   return {
     doc_id: `doc-${Date.now()}`, doc_type: "prescription", doc_date: "2026-10-15", prescriber: "Dr. A. Rao", image_url,
     medications: [
