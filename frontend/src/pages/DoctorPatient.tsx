@@ -100,6 +100,7 @@ export default function DoctorPatient() {
         </div>
       </GradientScreen>
       <h1 className="hidden px-6 pt-6 text-2xl font-semibold text-ink print:block">MediKiosk · {p.name} · {p.token}</h1>
+      <Disclaimer className="hidden px-6 !text-left print:block" />
 
       <div className="mx-auto -mt-8 grid max-w-[1200px] gap-6 px-6 lg:grid-cols-[3fr_2fr] print:mt-0 print:block">
         <section>
@@ -111,7 +112,7 @@ export default function DoctorPatient() {
           {tab === "timeline" && <Timeline events={events} />}
           {tab === "ayush" && <AyushTab summary={summary} onChange={(n) => void save(n)} />}
         </section>
-        <aside className="grid grid-cols-2 content-start gap-3 print:hidden" aria-label="Records">
+        <aside className="grid grid-cols-2 content-start gap-3 print:hidden" aria-label={t("recordsLabel", "en")}>
           <RecordTile icon={<Stethoscope size={24} strokeWidth={1.5} />} title={t("drConditions", "en")} count={`${summary.past_history.length}`} onClick={() => jump("sec-conditions")} />
           <RecordTile icon={<Pill size={24} strokeWidth={1.5} />} title={t("drMedications", "en")} count={`${summary.current_medications.length} ${t("drCurrent", "en")}`} onClick={() => jump("sec-medications")} />
           <RecordTile icon={<Activity size={24} strokeWidth={1.5} />} title={t("drVitals", "en")} count={`${t("drSeverity", "en")} ${summary.hpi_socrates.severity || "-"}`} onClick={() => jump("sec-vitals")} />
