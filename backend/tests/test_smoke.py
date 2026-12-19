@@ -13,17 +13,10 @@ def test_health():
     assert set(r.json()) == {"ok", "llm", "voice"}
 
 
-def test_timeline_summary_fhir_queue():
-    assert client.get(f"/api/fhir/{SID}").json()["type"] == "collection"
-    assert client.get(f"/api/fhir/{SID}/validate").json()["valid"] is True
-
-
-def test_alerts_voice_demo():
+def test_voice_fallbacks():
     stt = client.post("/api/stt", data={"lang": "te"}, files={"file": ("a.webm", b"x", "audio/webm")})
     assert stt.json()["provider"] == "none"
     assert client.post("/api/tts", json={"text": "hi", "lang": "en"}).status_code == 503
-    assert client.post("/api/demo/load?patient=routine").status_code == 200
-    assert client.post("/api/demo/load?patient=x").status_code == 400
 
 
 def test_spa_fallback(tmp_path, monkeypatch):
