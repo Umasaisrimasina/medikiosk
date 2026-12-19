@@ -198,6 +198,15 @@ Errors: `404` session not found; `400` `{"detail": "unsupported file type"}`; `4
 
 ---
 
+### GET /api/documents?session_id={id}
+List the OCR results scanned in a session (used by the doctor Documents tab). Each item has the same shape as
+the `POST /api/ocr` response (including `image_url`, with doctor corrections and `verified` applied).
+
+Response `200`: `{ "documents": [ <OcrResult>, ... ] }`
+Errors: `404` session not found.
+
+---
+
 ### GET /api/documents/{doc_id}/image
 Return the original uploaded image bytes (session-scoped; served only for the owning session's doctor view).
 

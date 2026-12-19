@@ -41,7 +41,10 @@ export function EmergencyHost() {
     const poll = async () => {
       try {
         const a = await api.sessionAlert(sessionId);
-        if (stop || !a.alert_id || resolvedIds.current.has(a.alert_id)) return;
+        if (stop) return;
+        // "none" after we have seen an alert means it was resolved (the backend stops listing resolved alerts).
+        if (!a.alert_id) { if (alertId.current) { alertId.current = null; clear(); } return; }
+        if (resolvedIds.current.has(a.alert_id)) return;
         alertId.current = a.alert_id;
         if (a.status === "acknowledged") {
           setAcknowledged(true);
@@ -61,7 +64,7 @@ export function EmergencyHost() {
 
   /** Fallback: staff long-press on the kiosk itself. */
   const staffAck = async () => {
-    try { if (alertId.current) await api.ackAlert(alertId.current, "Kiosk staff"); } catch { /* still show the state locally */ }
+    try { if (alertId.current) await api.ackAlert(alertId.current, t("kioskStaffName", "en")); } catch { /* still show the state locally */ }
     setAcknowledged(true);
     if (!spokenAck.current) { spokenAck.current = true; say(true); }
   };

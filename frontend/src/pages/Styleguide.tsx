@@ -1,3 +1,4 @@
+import { Disclaimer } from "../components/ui/Disclaimer";
 import { Card } from "../components/ui/Card";
 import { Chip } from "../components/ui/Chip";
 import { Logo } from "../components/ui/Logo";
@@ -41,7 +42,7 @@ export default function Styleguide() {
         <div className="space-y-4"><div className="bg-ink/20 p-3"><ProgressBar value={0.6} /></div>
           <div className="flex gap-6"><VoiceOrb state="idle" size={96} /><VoiceOrb state="listening" size={96} /><VoiceOrb state="thinking" size={96} /></div></div>
       </Card>
-      <p className="text-sm text-text-secondary">Assists intake — not a medical diagnosis.</p>
+      <Disclaimer className="!text-left" />
     </main>
   );
 }

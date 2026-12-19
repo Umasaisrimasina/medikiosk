@@ -21,6 +21,8 @@ export const strings = {
     te: "ఇది వివరాల సేకరణకు సహాయం మాత్రమే — వైద్య నిర్ధారణ కాదు.",
     ta: "இது தகவல் சேகரிக்க மட்டுமே உதவுகிறது — மருத்துவ நோயறிதல் அல்ல.",
   },
+  kioskStaffName: doc("Kiosk staff"),
+  recordsLabel: { en: "Records", hi: "रिकॉर्ड", te: "రికార్డులు", ta: "பதிவுகள்" },
   consentTitle: {
     en: "Before we begin",
     hi: "शुरू करने से पहले",

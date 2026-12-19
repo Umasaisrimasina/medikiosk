@@ -49,6 +49,9 @@ export function IntakeProvider({ children }: { children: ReactNode }) {
       return true;
     } catch {
       setError(true);
+      // Emergency detection must not depend on intake: triage the typed/spoken text directly.
+      const text = body.answer_text ?? body.answer_value;
+      if (text) { try { report(await api.triage(String(text), lang)); } catch { /* offline: nothing more to do */ } }
       return false;
     } finally {
       busy.current = false; setLoading(false);
