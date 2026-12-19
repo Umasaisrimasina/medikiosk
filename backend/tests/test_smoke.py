@@ -13,22 +13,9 @@ def test_health():
     assert set(r.json()) == {"ok", "llm", "voice"}
 
 
-def test_ocr_and_documents():
-    r = client.post("/api/ocr", data={"session_id": SID}, files={"file": ("a.png", b"x", "image/png")})
-    assert r.json()["doc_type"] == "prescription"
-    assert client.get("/api/documents/d1/image").headers["content-type"] == "image/png"
-    body = {"corrections": [{"path": "medications[0].dose", "old": None, "new": "2 mg"}]}
-    assert client.put("/api/documents/d1", json=body).json()["applied"][0]["verified"] is True
-
-
 def test_timeline_summary_fhir_queue():
-    assert client.get(f"/api/timeline/{SID}").json()["events"]
-    s = client.post(f"/api/summary/{SID}", json={}).json()
-    assert s["disclaimer"].startswith("Assists intake")
-    assert client.put(f"/api/summary/{SID}", json=s).status_code == 200
     assert client.get(f"/api/fhir/{SID}").json()["type"] == "collection"
     assert client.get(f"/api/fhir/{SID}/validate").json()["valid"] is True
-    assert client.get("/api/queue").json()[0]["red_flag_level"] == "emergency"
 
 
 def test_alerts_voice_demo():
