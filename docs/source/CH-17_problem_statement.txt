@@ -1,0 +1,13 @@
+ CH-17 | MediKiosk: Multilingual Conversational Clinical Intake & Medical OCR Platform
+ Track: Artificial Intelligence, Machine Learning & Generative AI • Mode: Software​
+ Suggested Stack: AI4Bharat/Bhashini ASR+TTS, Clinical LLM Ontology, Handwritten Medical OCR, HL7 FHIR R4, ABDM
+ Problem Statement: Public hospital OPDs face 2–5 minute doctor consultations while patients arrive with disordered paper
+ prescriptions and unstructured symptom histories—including specialized Ayurvedic Dashavidha Pariksha assessments. Build a self-
+ service multimodal intake software platform generating physician-ready structured summaries before consultation.
+ Expected Output & Deliverables:
+  ▪ Dual-mode voice + icon-touch conversational history engine following SOCRATES clinical probing and AYUSH Dashavidha Pariksha.
+  ▪ Real-time red-flag emergency triage detector alerting staff on acute chest pain, dyspnea, or stroke indicators.
+  ▪ Medical document OCR pipeline extracting prescriptions, labs, and diagnoses into a chronological timeline with abnormal-value flags.
+  ▪ Physician-editable clinical summary screen integrated with DPDP-compliant consent and HL7 FHIR / ABHA health record export.
+ Evaluation Focus: Noisy-OPD Indian-accent ASR accuracy, handwritten Rx extraction quality, low-literacy UX, and FHIR conformance.
+

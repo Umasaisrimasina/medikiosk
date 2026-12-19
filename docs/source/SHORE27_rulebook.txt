@@ -1,0 +1,471 @@
+SHORE FEST
+
+8-Hour Hackathon
+Rulebook
+
+SHORE – 5th Edition
+
+  -----------------------------------------------------------------------
+  EVENT DAY               EVENT HOURS             SUBMISSION DEADLINE
+  19 Dec                  8:00 AM – 4:00 PM       2:50 PM
+  ----------------------- ----------------------- -----------------------
+  TEAM SIZE               PROBLEM LIMIT           PRIZE POOL
+  2–4 members             2 teams per statement   ₹12,000
+
+  -----------------------------------------------------------------------
+
+Please read the complete rulebook before participating.
+
+A. Event Overview
+
+The SHORE'27 Hackathon challenges participants to design, develop and
+deploy a working software solution to a real-world problem within the
+hackathon event window. Teams must choose one problem statement from the
+official collection across one of three domains: AI/ML, Web Development
+or Cloud Computing. Projects will be evaluated on problem understanding,
+innovation, technical implementation, completeness and presentation.
+
+B. Participation & Eligibility
+
+-   Each team must have a minimum of 2 and a maximum of 4 members.
+
+-   The hackathon is open to students from any college. Registration is
+    free.
+
+-   Participants must carry a valid identity document. A college ID is
+    not mandatory; any valid ID is acceptable. Participants who have
+    already graduated are not required to present an ID.
+
+-   Teams must complete registration before the announced deadline. Late
+    registrations will not be accepted.
+
+-   Only registered team members may work on the project. Team members
+    cannot be added, replaced or changed after check-in.
+
+-   Each team must nominate one team leader who will serve as the
+    primary point of contact with the organisers.
+
+-   All team members must be present for check-in and must follow the
+    event instructions.
+
+C. Event Timeline
+
+Event day: Day 2 | Event hours: 8:00 AM – 4:00 PM
+
+  -----------------------------------------------------------------------
+  TIME                                ACTIVITY
+  ----------------------------------- -----------------------------------
+  8:00 AM – 8:30 AM                   Participant check-in, opening
+                                      briefing and problem statement
+                                      selection/verification
+
+  8:30 AM – 12:00 PM                  Development period
+
+  12:00 PM – 12:45 PM                 Development continues; participants
+                                      may take breaks individually
+
+  12:45 PM – 2:50 PM                  Final development period and
+                                      submission preparation
+
+  2:50 PM                             Final submission deadline
+
+  3:00 PM onwards                     Judging begins
+
+  After judging                       Winners and final scoreboard will
+                                      be published on the official
+                                      organizer’s website
+  -----------------------------------------------------------------------
+
+-   Teams must report before the event start time. Late reporting will
+    reduce the team's available development time and may lead to
+    disqualification at the organisers' discretion.
+
+-   The hackathon's event window runs from 8:00 AM to 4:00 PM. The final
+    development/submission deadline is 2:50 PM; judging begins at 3:00
+    PM.
+
+-   Breaks may be taken at the participants' discretion. Breaks do not
+    pause or extend the hackathon timeline or submission deadline.
+
+-   No lunch or meals will be provided to participants by the
+    organisers. Participants must make their own arrangements.
+
+-   Before leaving the event room for any break or other reason,
+    participants must deposit their ID cards with the designated
+    volunteer/coordinator. The ID card will be returned when they
+    re-enter the room.
+
+-   Participants must follow the check-out and re-entry procedure
+    communicated by the volunteers.
+
+D. Event Venue & Infrastructure
+
+-   Venue: Classrooms (the exact room allocation will be communicated by
+    the organisers).
+
+-   Expected participation: approximately 150 participants.
+
+-   Power points and Wi-Fi will be provided, subject to availability.
+    Seating will be allotted by the organisers.
+
+-   Participants must bring their own laptop, charger and required
+    accessories.
+
+-   Charging points are subject to availability. Teams should plan their
+    power usage accordingly.
+
+-   No external hardware or devices may be used unless expressly
+    permitted by the organisers.
+
+E. Event Format & Problem Statement Allocation
+
+-   The hackathon will feature problem statements across AI/ML, Web
+    Development, Cyber Security, Software Engineering and Cloud
+    Computing.
+
+-   The official collection contains 80 problem statements. The
+    organisers will share the collection through the official Google
+    Drive link below.
+
+-   Each team must select exactly one problem statement and obtain
+    approval/verification from the organisers before beginning
+    development.
+
+-   A maximum of 2 teams may select the same problem statement. Once two
+    teams have selected a statement, it will be closed for further
+    selection.
+
+-   Problem statement allocation will be handled by the organisers on a
+    first-come-first-served basis, subject to availability.
+
+-   Teams may not attempt multiple problem statements or combine
+    multiple statements into one submission.
+
+-   Switching a selected problem statement after it has been verified is
+    not permitted unless the event lead explicitly approves the change.
+
+-   There is no open-innovation track. All teams will be evaluated using
+    the same judging criteria.
+
+-   Any clarification regarding a problem statement must be raised with
+    the event coordinators. Organisers' clarifications will apply
+    consistently to all teams working on that statement.
+
+Official problem statement collection:
+https://docs.google.com/document/d/1jagMe3-jMAw4-jgPiI-y1fYAoyxmk1ml/edit?usp=sharing&ouid=110030505705251911163&rtpof=true&sd=true
+
+F. Development Rules
+
+F.1 General Guidelines
+
+-   Only work carried out during the hackathon may be submitted as the
+    team's solution. Complete pre-built solutions, previously completed
+    projects and old submissions are strictly prohibited.
+
+-   Reusable libraries, frameworks, SDKs, templates, boilerplates, APIs
+    and standard open-source packages are allowed. Teams must
+    acknowledge relevant third-party code, assets and services in their
+    repository.
+
+-   Teams must share their GitHub repository link with the organisers at
+    the end of the event, as instructed by the volunteers.
+
+-   Teams must maintain a meaningful development history in the
+    repository. Large code additions in the first 30 minutes may be
+    reviewed by the organisers to verify that prohibited pre-built work
+    has not been used.
+
+-   Teams must not copy another team's work, share project-specific code
+    with other teams or misrepresent individual contributions.
+
+F.2 Internet, AI & External Resources
+
+-   Internet access, online documentation, GitHub browsing, tutorials
+    and publicly available development resources are permitted.
+
+-   AI tools may be used by participants during the hackathon.
+    Participants remain responsible for the correctness, security,
+    originality and functionality of the submitted project.
+
+-   Teams must understand their implementation and be prepared to
+    explain the code, architecture, design choices and use of AI tools
+    during judging.
+
+-   External mentors, people outside the registered team and remote
+    contributors are not permitted to develop, debug or otherwise work
+    on the team's project during the event.
+
+-   Cloud platforms and AI services may be used through free tiers, free
+    credits or student credits. Teams are responsible for managing their
+    accounts, usage limits and service availability.
+
+-   Teams must not use stolen credentials, unauthorised accounts or
+    exposed API keys. Secrets, passwords and access tokens must not be
+    committed to a public repository.
+
+F.3 Online Hosting & Deployment
+
+-   Every team must deploy and host its project online using Render or
+    another suitable hosting platform that offers a free tier or free
+    hosting option.
+
+-   The deployed application must be accessible through a working public
+    URL at the time of judging. If the application requires
+    authentication, teams must provide judges with working demo access
+    or credentials through the submission form.
+
+-   Teams must test their deployment before the submission deadline and
+    ensure that the submitted link opens the intended project.
+
+-   Teams are responsible for hosting configuration, environment
+    variables, service limits, database availability and any third-party
+    dependencies.
+
+-   API keys, passwords, tokens and other secrets must never be embedded
+    in public source code or exposed through the deployed application.
+
+-   The live deployment URL must be included in the final submission. A
+    local-only project or an unhosted prototype does not satisfy the
+    hosting requirement.
+
+G. Submission Requirements
+
+Each team must submit all required items to the organisers through the
+official submission method (Google Form or the method announced at the
+venue) no later than 2:50 PM.
+
+-   Working prototype: A functional implementation of the selected
+    problem statement.
+
+-   GitHub repository: The complete source code, README, setup and run
+    instructions, and relevant acknowledgements. The repository must be
+    shared with the organisers so that judges can access it.
+
+-   Presentation (PPT): A project presentation explaining the problem,
+    proposed solution, architecture, technology stack, key features and
+    implementation.
+
+-   Live deployment URL: A working online link to the hosted project.
+
+-   Demonstration: Teams must be prepared to demonstrate the project
+    live and answer questions from judges. Organisers may also request a
+    short demo video as a backup.
+
+-   Team details: Team name, member details and selected problem
+    statement.
+
+-   The final submission deadline is 2:50 PM. Late submissions will not
+    be evaluated unless the organisers announce an exception.
+
+-   Teams must ensure that repository permissions allow the organisers
+    and judges to view the code. Private repositories must grant the
+    required access before the deadline.
+
+-   Teams should submit the final repository state and deployment URL by
+    the deadline. Any commit ID or final version reference requested by
+    the organisers must identify the version being judged.
+
+-   If the submission form or submission process fails, teams must
+    immediately inform the event lead or a volunteer before the
+    deadline. The issue will be handled by the organisers.
+
+H. Evaluation & Demonstration
+
+-   Judging will begin at 3:00 PM. The organisers will communicate the
+    judging order, room/desk allocation and any presentation
+    instructions.
+
+-   Judges may evaluate projects at team desks and/or through scheduled
+    demonstrations, depending on the event's judging arrangement.
+
+-   Teams must keep their deployed application, GitHub repository and
+    presentation accessible and be ready to demonstrate the core
+    functionality.
+
+-   Judges may ask questions about the problem, architecture,
+    implementation, code, deployment, use of AI and technical decisions.
+
+-   Teams must ensure that the members present can explain the submitted
+    work. Failure to demonstrate a working build or explain essential
+    parts of the project may significantly affect the score.
+
+-   Teams must follow the time limits communicated by the judging panel.
+    Judges may stop a presentation when the allotted time ends.
+
+Judging Criteria (100 Points)
+
+  -----------------------------------------------------------------------
+  CRITERION                           POINTS
+  ----------------------------------- -----------------------------------
+  Problem understanding and           25
+  innovation                          
+
+  Technical implementation            30
+
+  Working demo and completeness       25
+
+  Presentation and Q&A                20
+
+  TOTAL                               100
+  -----------------------------------------------------------------------
+
+I. Results & Tie-Breakers
+
+-   The final winners and the consolidated scoreboard will be
+    announced/published on the official organizers website after judging
+    and score verification.
+
+-   The scoreboard will display the teams' final scores as published by
+    the organisers. The organisers' verified score sheet will be treated
+    as the official record.
+
+-   If teams receive equal scores, priority will be given in the
+    following order: (1) higher technical implementation score; (2)
+    better completion level and stability; (3) uniqueness and
+    originality of the solution.
+
+-   Any dispute regarding results must be raised with the event lead
+    within 15 minutes of the announcement/publication of results. The
+    event lead and judges will review the matter before results are
+    confirmed.
+
+-   Judges' decisions are final and binding after the dispute review
+    process is completed.
+
+J. Penalties & Disqualification
+
+Minor breaches that do not provide an unfair competitive advantage will
+generally be handled progressively:
+
+-   First breach: Formal warning.
+
+-   Second breach: Deduction of 10% of the maximum score.
+
+-   Third breach: Disqualification.
+
+The following violations may result in immediate disqualification
+without a prior warning:
+
+-   Plagiarism, copying another team's work or submitting a complete
+    pre-built/previously published solution as work created during the
+    hackathon.
+
+-   Unauthorised assistance from people outside the registered team,
+    collusion or sharing project-specific code between teams.
+
+-   Tampering with event systems, disrupting the network, attempting
+    unauthorised access to university systems or other participants'
+    devices, or engaging in unethical cyber activity.
+
+-   Submitting false information, manipulating repository history or
+    misrepresenting project work or contributions.
+
+-   Harassment, threats, abusive conduct or serious disrespect toward
+    judges, volunteers, organisers or participants.
+
+-   Any other serious misconduct that compromises participant safety,
+    event integrity or fair competition.
+
+K. Infrastructure & Network Rules
+
+-   Participants must bring their own laptop, charger and required
+    accessories.
+
+-   Power points and Wi-Fi will be provided subject to availability.
+    Participants should plan for possible connectivity or power
+    interruptions.
+
+-   No unauthorised external hardware, routers, access points or network
+    equipment may be connected to the event network.
+
+-   Participants must not scan, attack, disrupt, overload or attempt
+    unauthorised access to the event network, university infrastructure,
+    organisers' devices or other participants' devices.
+
+-   Participants are responsible for their own equipment and personal
+    belongings. The organisers are not responsible for loss or damage to
+    personal items.
+
+L. Conduct, Breaks & Safety
+
+-   Participants must maintain discipline, respect venue property and
+    follow instructions from organisers, coordinators and volunteers.
+
+-   Participants may take breaks at their discretion. Breaks are not
+    scheduled or supervised by the organisers and do not extend the
+    development or submission time.
+
+-   Before exiting the event room, each participant must deposit their
+    ID card with the designated volunteer/coordinator. The ID card will
+    be returned upon re-entry.
+
+-   Participants must not leave the venue or event area without
+    following the check-out procedure communicated by the organisers.
+
+-   No lunch or meals will be provided by the organisers. Participants
+    must make their own arrangements for food and refreshments.
+
+-   Participants must avoid loud, disruptive or unsafe behaviour. Damage
+    caused by negligence or intentional misconduct may attract
+    penalties.
+
+-   Participants must follow all emergency, evacuation and first-aid
+    instructions. Any medical or safety concern should be reported to a
+    volunteer immediately.
+
+M. Intellectual Property & Third-Party Resources
+
+-   Solutions and original work created by teams remain the intellectual
+    property of the respective teams, unless otherwise agreed in
+    writing.
+
+-   Organisers may request permission to showcase winning projects for
+    event promotion. Teams retain ownership unless they separately agree
+    otherwise.
+
+-   Third-party libraries, APIs, datasets, templates, media and other
+    assets must be used in accordance with their licences and terms, and
+    must be acknowledged where appropriate.
+
+-   Teams must ensure they have the right to use any data, images,
+    audio, video or other materials included in their projects.
+
+N. Prizes, Certificates & Recognition
+
+  -----------------------------------------------------------------------
+  AWARD                               PRIZE
+  ----------------------------------- -----------------------------------
+  Winner                              ₹8,000
+
+  Runner-Up                           ₹4,000
+  -----------------------------------------------------------------------
+
+-   Digital PDF certificates will be provided to all participants, as
+    well as the winner and runner-up teams.
+
+-   Any additional awards, recognition or prize-related updates will be
+    communicated through official organizer’s channels.
+
+O. Governing Terms & Updates
+
+-   The organisers reserve the right to modify, clarify or update the
+    rules when necessary for event management, safety or fairness.
+
+-   Any update will be communicated through official SHORE communication
+    channels.
+
+-   Participants are responsible for checking the latest version of the
+    rulebook and following all official announcements.
+
+-   In matters not explicitly covered by this rulebook, the event lead
+    and organising committee will make the final decision, subject to
+    the principles of fairness and event integrity.
+
+  -----------------------------------------------------------------------
+  IMPORTANT NOTICE
+  THE RULEBOOK MAY BE UPDATED FREQUENTLY. PARTICIPANTS ARE ADVISED TO
+  CHECK THE OFFICIAL RULEBOOK AND SHORE COMMUNICATION CHANNELS REGULARLY
+  FOR THE LATEST UPDATES.
+  -----------------------------------------------------------------------
+
+  -----------------------------------------------------------------------

@@ -1,0 +1,32 @@
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+venvs/
+*.egg-info/
+.pytest_cache/
+
+# --- Databases & uploaded images (session-scoped, never committed) ---
+*.db
+*.sqlite
+*.sqlite3
+backend/storage/
+
+# --- Node / frontend build ---
+node_modules/
+dist/
+.vite/
+*.local
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
