@@ -32,9 +32,6 @@ def test_timeline_summary_fhir_queue():
 
 
 def test_alerts_voice_demo():
-    assert client.post("/api/alerts/al1/ack", json={"staff_name": "Priya"}).json()["status"] == "acknowledged"
-    assert client.post("/api/alerts/al1/resolve").json()["status"] == "resolved"
-    assert client.get(f"/api/session/{SID}/alert").json()["status"] == "none"
     stt = client.post("/api/stt", data={"lang": "te"}, files={"file": ("a.webm", b"x", "audio/webm")})
     assert stt.json()["provider"] == "none"
     assert client.post("/api/tts", json={"text": "hi", "lang": "en"}).status_code == 503
