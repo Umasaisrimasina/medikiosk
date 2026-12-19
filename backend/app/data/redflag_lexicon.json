@@ -1,1 +1,84 @@
-{}
+{
+  "_review": "Telugu (te) and Tamil (ta) phrases were written by Kiro and MUST be checked by a native-speaker teammate. Phrases are matched after normalisation (lowercase, punctuation stripped, Unicode NFC), across ALL languages so code-mixed speech works.",
+  "codes": {
+    "chest_pain": {
+      "level": "emergency",
+      "label": {"en": "Chest pain", "hi": "सीने में दर्द", "te": "ఛాతీ నొప్పి", "ta": "நெஞ்சு வலி"},
+      "phrases": {
+        "en": ["chest pain", "severe chest pain", "pain in my chest", "pain in chest", "chest tightness", "heart attack"],
+        "hi": ["seene mein dard", "seene me dard", "sine mein dard", "chhati mein dard", "chhati me dard", "chaati mein dard", "सीने में दर्द", "छाती में दर्द", "सीने में तकलीफ"],
+        "te": ["ఛాతీ నొప్పి", "ఛాతి నొప్పి", "చాతీ నొప్పి", "ఛాతీలో నొప్పి", "chaathi noppi", "chatilo noppi", "chaati noppi"],
+        "ta": ["நெஞ்சு வலி", "நெஞ்சில் வலி", "nenju vali", "nenju valikuthu"]
+      }
+    },
+    "breathlessness": {
+      "level": "emergency",
+      "label": {"en": "Breathing difficulty", "hi": "सांस नहीं आ रही", "te": "ఊపిరి ఆడటం లేదు", "ta": "மூச்சு திணறல்"},
+      "phrases": {
+        "en": ["cant breathe", "cannot breathe", "can not breathe", "breathing difficulty", "difficulty breathing", "difficulty in breathing", "breathing problem", "trouble breathing", "short of breath", "shortness of breath"],
+        "hi": ["saans nahi aa rahi", "saans nahi aati", "saans nahin", "saans nahi", "saans phool", "saans lene mein takleef", "सांस नहीं", "साँस नहीं", "सांस फूल", "साँस फूल", "सांस लेने में तकलीफ"],
+        "te": ["ఊపిరి ఆడటం లేదు", "ఊపిరి ఆడడం లేదు", "oopiri aadatledu", "oopiri aadatam ledu", "oopiri aadadam ledu", "శ్వాస కష్టం", "shwasa kashtam", "ఊపిరి తీసుకోవడం కష్టం"],
+        "ta": ["மூச்சு திணறல்", "moochu thinaral", "மூச்சு விட முடியவில்லை", "moochu vida mudiyala"]
+      }
+    },
+    "stroke_fast": {
+      "level": "emergency",
+      "label": {"en": "Possible stroke signs", "hi": "चेहरा टेढ़ा / हाथ कमजोर", "te": "మూతి వంకర / చేయి బలహీనం", "ta": "முகம் கோணல் / கை பலவீனம்"},
+      "phrases": {
+        "en": ["face drooping", "facial droop", "arm weakness", "slurred speech"],
+        "hi": ["chehra tedha", "haath kamzor", "bolne mein dikkat", "चेहरा टेढ़ा", "हाथ कमजोर", "बोलने में दिक्कत"],
+        "te": ["మూతి వంకర", "చేయి బలహీనం", "mooti vankara", "cheyyi balaheenam"],
+        "ta": ["முகம் கோணல்", "கை பலவீனம்", "mugam konal", "kai balaheenam"]
+      }
+    },
+    "unconscious": {
+      "level": "emergency",
+      "label": {"en": "Unconscious or fainted", "hi": "बेहोश", "te": "స్పృహ తప్పింది", "ta": "மயக்கம்"},
+      "phrases": {
+        "en": ["unconscious", "fainted", "passed out", "not responding", "collapsed"],
+        "hi": ["behosh", "बेहोश"],
+        "te": ["స్పృహ తప్పింది", "స్పృహ లేదు", "spruha tappindi"],
+        "ta": ["மயக்கம்", "மயங்கி விழுந்தார்", "mayakkam"]
+      }
+    },
+    "heavy_bleeding": {
+      "level": "emergency",
+      "label": {"en": "Heavy bleeding", "hi": "खून बह रहा है", "te": "రక్తస్రావం", "ta": "இரத்தப்போக்கு"},
+      "phrases": {
+        "en": ["bleeding heavily", "heavy bleeding", "bleeding a lot", "bleeding badly"],
+        "hi": ["khoon beh raha", "khoon bah raha", "खून बह"],
+        "te": ["రక్తస్రావం", "raktasravam"],
+        "ta": ["இரத்தப்போக்கு", "ரத்தப்போக்கு", "ratha pokku", "raththappokku"]
+      }
+    },
+    "seizure": {
+      "level": "emergency",
+      "label": {"en": "Seizure or fits", "hi": "दौरा / मिर्गी", "te": "ఫిట్స్ / మూర్ఛ", "ta": "வலிப்பு"},
+      "phrases": {
+        "en": ["seizure", "seizures", "fits", "having fits", "convulsion", "convulsions"],
+        "hi": ["daura", "mirgi", "दौरा", "मिर्गी"],
+        "te": ["ఫిట్స్", "మూర్ఛ", "murchha"],
+        "ta": ["வலிப்பு", "valippu"]
+      }
+    },
+    "self_harm": {
+      "level": "emergency",
+      "label": {"en": "Thoughts of self-harm", "hi": "आत्महत्या के विचार", "te": "ఆత్మహత్య ఆలోచనలు", "ta": "தற்கொலை எண்ணம்"},
+      "phrases": {
+        "en": ["suicide", "want to die", "kill myself", "end my life", "hurt myself"],
+        "hi": ["marna chahta", "marna chahti", "aatmahatya", "मरना चाहता", "मरना चाहती", "आत्महत्या"],
+        "te": ["ఆత్మహత్య", "chachipovalani"],
+        "ta": ["தற்கொலை", "tharkolai", "tarkolai"]
+      }
+    }
+  },
+  "negation": {
+    "_note": "A hit is dropped only if a negator sits right before/after it (skipping the filler words). Past mentions are dropped only with a past verb before the phrase AND a past-time marker in the text. Rules never drop a hit otherwise.",
+    "before": ["no", "not", "without", "never", "denies", "dont have", "dont", "doesnt have", "dont feel", "nahi", "nahin", "बिना", "नहीं"],
+    "after": ["nahi", "nahin", "nhi", "nahi hai", "नहीं", "नही", "ledu", "లేదు", "illai", "illa", "இல்லை", "no longer", "gone", "stopped"],
+    "fillers_before": ["severe", "any", "bad", "a", "the", "my", "much", "little", "sharp", "heavy", "very", "have", "having", "has", "got", "feel", "feeling", "ab", "abhi", "mujhe", "mereko", "now"],
+    "fillers_after": ["hai", "ho", "raha", "rahi", "ab", "abhi", "now", "anymore", "at", "all", "hai.", "ayindi"],
+    "past_verbs": ["had", "tha", "thi", "the", "unde", "undi", "irundhadhu"],
+    "past_markers": ["ago", "last month", "last year", "last week", "fine now", "better now", "ok now", "okay now", "recovered", "no longer", "pichle", "pichhle", "ठीक हो गया", "ఇప్పుడు బాగుంది", "இப்போது சரி"]
+  }
+}

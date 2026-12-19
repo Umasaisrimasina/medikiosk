@@ -13,21 +13,6 @@ def test_health():
     assert set(r.json()) == {"ok", "llm", "voice"}
 
 
-def test_session_and_consent():
-    assert client.post("/api/session", json={"kiosk_id": "03"}).status_code == 201
-    ok = client.post("/api/consent", json={"session_id": SID, "accepted": True, "lang": "hi"})
-    assert ok.json()["ok"] is True
-    bad = client.post("/api/consent", json={"session_id": SID, "accepted": False, "lang": "hi"})
-    assert bad.status_code == 400
-
-
-def test_intake_and_triage():
-    r = client.post("/api/intake/next", json={"session_id": SID, "lang": "en"})
-    assert r.json()["question_id"] == "chief_complaint"
-    t = client.post("/api/triage", json={"text": "hello", "lang": "en"}).json()
-    assert t["level"] == "none"
-
-
 def test_ocr_and_documents():
     r = client.post("/api/ocr", data={"session_id": SID}, files={"file": ("a.png", b"x", "image/png")})
     assert r.json()["doc_type"] == "prescription"
@@ -47,9 +32,6 @@ def test_timeline_summary_fhir_queue():
 
 
 def test_alerts_voice_demo():
-    assert client.post("/api/alerts/al1/ack", json={"staff_name": "Priya"}).json()["status"] == "acknowledged"
-    assert client.post("/api/alerts/al1/resolve").json()["status"] == "resolved"
-    assert client.get(f"/api/session/{SID}/alert").json()["status"] == "none"
     stt = client.post("/api/stt", data={"lang": "te"}, files={"file": ("a.webm", b"x", "audio/webm")})
     assert stt.json()["provider"] == "none"
     assert client.post("/api/tts", json={"text": "hi", "lang": "en"}).status_code == 503

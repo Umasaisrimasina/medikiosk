@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     eleven_tts_model: str = "eleven_v4_turbo"
     demo_mode: bool = True
     database_url: str = "medikiosk.db"
+    # Uploaded document images (git-ignored); one sub-folder per session.
+    storage_dir: str = str(Path(__file__).resolve().parents[1] / "storage")
     # Built SPA; default is <repo>/frontend/dist (also correct inside the Docker image).
     static_dir: str = str(Path(__file__).resolve().parents[2] / "frontend" / "dist")
 

@@ -1,1 +1,1006 @@
-{}
+{
+ "_review": "Telugu (te) and Tamil (ta) strings were written by Kiro and MUST be checked by a native-speaker teammate before the demo.",
+ "_note": "Backbone order is fixed. id = question id; field = answer slot; applies_if: {field, in|not_in}; optional = patient may skip. Sex values M/F/O.",
+ "questions": [
+  {
+   "id": "name",
+   "field": "name",
+   "group": "backbone",
+   "input_type": "free_text",
+   "text_en": "What is your name?",
+   "text_hi": "आपका नाम क्या है?",
+   "text_te": "మీ పేరు ఏమిటి?",
+   "text_ta": "உங்கள் பெயர் என்ன?",
+   "options": [],
+   "optional": false
+  },
+  {
+   "id": "age",
+   "field": "age",
+   "group": "backbone",
+   "input_type": "number",
+   "text_en": "How old are you?",
+   "text_hi": "आपकी उम्र कितनी है?",
+   "text_te": "మీ వయస్సు ఎంత?",
+   "text_ta": "உங்கள் வயது என்ன?",
+   "options": [],
+   "optional": false
+  },
+  {
+   "id": "sex",
+   "field": "sex",
+   "group": "backbone",
+   "input_type": "choice",
+   "text_en": "Are you male or female?",
+   "text_hi": "आप पुरुष हैं या महिला?",
+   "text_te": "మీరు పురుషులా లేదా స్త్రీనా?",
+   "text_ta": "நீங்கள் ஆணா பெண்ணா?",
+   "options": [
+    {
+     "value": "M",
+     "icon": "user",
+     "label_en": "Male",
+     "label_hi": "पुरुष",
+     "label_te": "పురుషుడు",
+     "label_ta": "ஆண்"
+    },
+    {
+     "value": "F",
+     "icon": "user-round",
+     "label_en": "Female",
+     "label_hi": "महिला",
+     "label_te": "స్త్రీ",
+     "label_ta": "பெண்"
+    },
+    {
+     "value": "O",
+     "icon": "users",
+     "label_en": "Other",
+     "label_hi": "अन्य",
+     "label_te": "ఇతరులు",
+     "label_ta": "மற்றவர்"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "chief_complaint",
+   "field": "complaint",
+   "group": "backbone",
+   "input_type": "choice",
+   "text_en": "What is troubling you today? Tell me, or touch a picture.",
+   "text_hi": "आज आपको क्या तकलीफ़ है? बोलिए या तस्वीर छुइए।",
+   "text_te": "ఈ రోజు మీకు ఏమి ఇబ్బందిగా ఉంది? చెప్పండి లేదా బొమ్మను తాకండి.",
+   "text_ta": "இன்று உங்களுக்கு என்ன பிரச்சினை? சொல்லுங்கள் அல்லது படத்தைத் தொடுங்கள்.",
+   "options": [
+    {
+     "value": "fever",
+     "icon": "thermometer",
+     "label_en": "Fever",
+     "label_hi": "बुखार",
+     "label_te": "జ్వరం",
+     "label_ta": "காய்ச்சல்"
+    },
+    {
+     "value": "headache",
+     "icon": "brain",
+     "label_en": "Headache",
+     "label_hi": "सिरदर्द",
+     "label_te": "తలనొప్పి",
+     "label_ta": "தலைவலி"
+    },
+    {
+     "value": "vomiting",
+     "icon": "droplets",
+     "label_en": "Vomiting",
+     "label_hi": "उल्टी",
+     "label_te": "వాంతులు",
+     "label_ta": "வாந்தி"
+    },
+    {
+     "value": "breathing_difficulty",
+     "icon": "wind",
+     "label_en": "Breathing difficulty",
+     "label_hi": "सांस लेने में तकलीफ़",
+     "label_te": "ఊపిరి ఆడకపోవడం",
+     "label_ta": "மூச்சுத் திணறல்"
+    },
+    {
+     "value": "chest_pain",
+     "icon": "heart-pulse",
+     "label_en": "Chest pain",
+     "label_hi": "सीने में दर्द",
+     "label_te": "ఛాతీ నొప్పి",
+     "label_ta": "நெஞ்சு வலி"
+    },
+    {
+     "value": "leg_pain",
+     "icon": "footprints",
+     "label_en": "Leg pain",
+     "label_hi": "पैर में दर्द",
+     "label_te": "కాలు నొప్పి",
+     "label_ta": "கால் வலி"
+    },
+    {
+     "value": "cough",
+     "icon": "message-circle-warning",
+     "label_en": "Cough",
+     "label_hi": "खांसी",
+     "label_te": "దగ్గు",
+     "label_ta": "இருமல்"
+    },
+    {
+     "value": "injury",
+     "icon": "bandage",
+     "label_en": "Injury",
+     "label_hi": "चोट",
+     "label_te": "గాయం",
+     "label_ta": "காயம்"
+    },
+    {
+     "value": "cold",
+     "icon": "snowflake",
+     "label_en": "Cold",
+     "label_hi": "ज़ुकाम",
+     "label_te": "జలుబు",
+     "label_ta": "சளி"
+    },
+    {
+     "value": "stomach_pain",
+     "icon": "circle-dot",
+     "label_en": "Stomach pain",
+     "label_hi": "पेट दर्द",
+     "label_te": "కడుపు నొప్పి",
+     "label_ta": "வயிற்று வலி"
+    },
+    {
+     "value": "dizziness",
+     "icon": "rotate-3d",
+     "label_en": "Dizziness",
+     "label_hi": "चक्कर आना",
+     "label_te": "తల తిరగడం",
+     "label_ta": "தலைசுற்றல்"
+    },
+    {
+     "value": "other",
+     "icon": "ellipsis",
+     "label_en": "Other",
+     "label_hi": "कुछ और",
+     "label_te": "ఇతర",
+     "label_ta": "வேறு"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "site",
+   "field": "site",
+   "group": "backbone",
+   "input_type": "body_map",
+   "text_en": "Where does it hurt? Touch the place on the body.",
+   "text_hi": "कहाँ दर्द है? शरीर पर वह जगह छुइए।",
+   "text_te": "ఎక్కడ నొప్పిగా ఉంది? శరీరంపై ఆ చోటును తాకండి.",
+   "text_ta": "எங்கே வலிக்கிறது? உடலில் அந்த இடத்தைத் தொடுங்கள்.",
+   "options": [
+    {
+     "value": "head",
+     "icon": "brain",
+     "label_en": "Head",
+     "label_hi": "सिर",
+     "label_te": "తల",
+     "label_ta": "தலை"
+    },
+    {
+     "value": "neck",
+     "icon": "user",
+     "label_en": "Neck",
+     "label_hi": "गर्दन",
+     "label_te": "మెడ",
+     "label_ta": "கழுத்து"
+    },
+    {
+     "value": "chest",
+     "icon": "heart",
+     "label_en": "Chest",
+     "label_hi": "सीना",
+     "label_te": "ఛాతీ",
+     "label_ta": "நெஞ்சு"
+    },
+    {
+     "value": "abdomen_upper",
+     "icon": "circle",
+     "label_en": "Upper stomach",
+     "label_hi": "पेट का ऊपरी हिस्सा",
+     "label_te": "పొట్ట పై భాగం",
+     "label_ta": "மேல் வயிறு"
+    },
+    {
+     "value": "abdomen_lower_left",
+     "icon": "circle",
+     "label_en": "Lower stomach, left",
+     "label_hi": "पेट के नीचे बायाँ",
+     "label_te": "పొట్ట కింద ఎడమ",
+     "label_ta": "அடி வயிறு இடது"
+    },
+    {
+     "value": "abdomen_lower_right",
+     "icon": "circle",
+     "label_en": "Lower stomach, right",
+     "label_hi": "पेट के नीचे दायाँ",
+     "label_te": "పొట్ట కింద కుడి",
+     "label_ta": "அடி வயிறு வலது"
+    },
+    {
+     "value": "back",
+     "icon": "arrow-down",
+     "label_en": "Back",
+     "label_hi": "पीठ",
+     "label_te": "వీపు",
+     "label_ta": "முதுகு"
+    },
+    {
+     "value": "arm",
+     "icon": "hand",
+     "label_en": "Arm",
+     "label_hi": "हाथ",
+     "label_te": "చేయి",
+     "label_ta": "கை"
+    },
+    {
+     "value": "leg",
+     "icon": "footprints",
+     "label_en": "Leg",
+     "label_hi": "पैर",
+     "label_te": "కాలు",
+     "label_ta": "கால்"
+    }
+   ],
+   "optional": true
+  },
+  {
+   "id": "onset",
+   "field": "onset",
+   "group": "backbone",
+   "input_type": "choice",
+   "text_en": "When did it start?",
+   "text_hi": "यह कब से शुरू हुआ?",
+   "text_te": "ఇది ఎప్పటి నుండి మొదలైంది?",
+   "text_ta": "இது எப்போது தொடங்கியது?",
+   "options": [
+    {
+     "value": "today",
+     "icon": "sun",
+     "label_en": "Today",
+     "label_hi": "आज",
+     "label_te": "ఈ రోజు",
+     "label_ta": "இன்று"
+    },
+    {
+     "value": "1_3_days",
+     "icon": "calendar",
+     "label_en": "1 to 3 days",
+     "label_hi": "1 से 3 दिन",
+     "label_te": "1 నుండి 3 రోజులు",
+     "label_ta": "1 முதல் 3 நாட்கள்"
+    },
+    {
+     "value": "4_7_days",
+     "icon": "calendar-days",
+     "label_en": "4 to 7 days",
+     "label_hi": "4 से 7 दिन",
+     "label_te": "4 నుండి 7 రోజులు",
+     "label_ta": "4 முதல் 7 நாட்கள்"
+    },
+    {
+     "value": "over_week",
+     "icon": "calendar-range",
+     "label_en": "More than a week",
+     "label_hi": "एक हफ़्ते से ज़्यादा",
+     "label_te": "ఒక వారం కంటే ఎక్కువ",
+     "label_ta": "ஒரு வாரத்துக்கு மேல்"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "character",
+   "field": "character",
+   "group": "backbone",
+   "input_type": "choice",
+   "text_en": "How does the pain feel?",
+   "text_hi": "दर्द कैसा लगता है?",
+   "text_te": "నొప్పి ఎలా ఉంది?",
+   "text_ta": "வலி எப்படி இருக்கிறது?",
+   "options": [
+    {
+     "value": "sharp",
+     "icon": "zap",
+     "label_en": "Sharp, stabbing",
+     "label_hi": "तेज़, चुभने वाला",
+     "label_te": "పదునైన, గుచ్చినట్టు",
+     "label_ta": "கூர்மையான, குத்துவது போல்"
+    },
+    {
+     "value": "dull",
+     "icon": "cloud",
+     "label_en": "Dull, aching",
+     "label_hi": "हल्का, दुखता हुआ",
+     "label_te": "మందమైన నొప్పి",
+     "label_ta": "மந்தமான வலி"
+    },
+    {
+     "value": "cramping",
+     "icon": "waves",
+     "label_en": "Cramping",
+     "label_hi": "ऐंठन",
+     "label_te": "పిండినట్టు",
+     "label_ta": "பிடிப்பு"
+    },
+    {
+     "value": "burning",
+     "icon": "flame",
+     "label_en": "Burning",
+     "label_hi": "जलन",
+     "label_te": "మంట",
+     "label_ta": "எரிச்சல்"
+    },
+    {
+     "value": "pressure",
+     "icon": "gauge",
+     "label_en": "Pressure, tightness",
+     "label_hi": "दबाव, जकड़न",
+     "label_te": "ఒత్తిడి, బిగుతు",
+     "label_ta": "அழுத்தம், இறுக்கம்"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "radiation",
+   "field": "radiation",
+   "group": "backbone",
+   "input_type": "yes_no",
+   "text_en": "Does the pain move to another place?",
+   "text_hi": "क्या दर्द किसी और जगह जाता है?",
+   "text_te": "నొప్పి మరో చోటికి వ్యాపిస్తుందా?",
+   "text_ta": "வலி வேறு இடத்துக்குப் பரவுகிறதா?",
+   "options": [
+    {
+     "value": "yes",
+     "icon": "check",
+     "label_en": "Yes",
+     "label_hi": "हाँ",
+     "label_te": "అవును",
+     "label_ta": "ஆம்"
+    },
+    {
+     "value": "no",
+     "icon": "x",
+     "label_en": "No",
+     "label_hi": "नहीं",
+     "label_te": "కాదు",
+     "label_ta": "இல்லை"
+    }
+   ],
+   "optional": false,
+   "applies_if": {
+    "field": "complaint",
+    "not_in": [
+     "cold",
+     "cough",
+     "fever",
+     "dizziness",
+     "vomiting"
+    ]
+   }
+  },
+  {
+   "id": "associations",
+   "field": "associations",
+   "group": "backbone",
+   "input_type": "multi_choice",
+   "text_en": "Do you also have any of these?",
+   "text_hi": "क्या इनमें से कुछ और भी है?",
+   "text_te": "వీటిలో ఏవైనా కూడా ఉన్నాయా?",
+   "text_ta": "இவற்றில் ஏதாவது உள்ளதா?",
+   "options": [
+    {
+     "value": "nausea",
+     "icon": "frown",
+     "label_en": "Nausea",
+     "label_hi": "मतली",
+     "label_te": "వికారం",
+     "label_ta": "குமட்டல்"
+    },
+    {
+     "value": "vomiting",
+     "icon": "droplets",
+     "label_en": "Vomiting",
+     "label_hi": "उल्टी",
+     "label_te": "వాంతులు",
+     "label_ta": "வாந்தி"
+    },
+    {
+     "value": "fever",
+     "icon": "thermometer",
+     "label_en": "Fever",
+     "label_hi": "बुखार",
+     "label_te": "జ్వరం",
+     "label_ta": "காய்ச்சல்"
+    },
+    {
+     "value": "sweating",
+     "icon": "droplet",
+     "label_en": "Sweating",
+     "label_hi": "पसीना",
+     "label_te": "చెమట",
+     "label_ta": "வியர்வை"
+    },
+    {
+     "value": "breathless",
+     "icon": "wind",
+     "label_en": "Breathless",
+     "label_hi": "सांस फूलना",
+     "label_te": "ఊపిరి ఆడకపోవడం",
+     "label_ta": "மூச்சுத் திணறல்"
+    },
+    {
+     "value": "none",
+     "icon": "ban",
+     "label_en": "None",
+     "label_hi": "कुछ नहीं",
+     "label_te": "ఏమీ లేవు",
+     "label_ta": "எதுவும் இல்லை"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "time_course",
+   "field": "time_course",
+   "group": "backbone",
+   "input_type": "choice",
+   "text_en": "Is it there all the time, or does it come and go?",
+   "text_hi": "यह हर समय रहता है या आता-जाता है?",
+   "text_te": "ఇది ఎప్పుడూ ఉంటుందా లేక వచ్చి పోతుందా?",
+   "text_ta": "இது எப்போதும் இருக்கிறதா, அல்லது வந்து போகிறதா?",
+   "options": [
+    {
+     "value": "constant",
+     "icon": "minus",
+     "label_en": "Always there",
+     "label_hi": "हर समय",
+     "label_te": "ఎల్లప్పుడూ",
+     "label_ta": "எப்போதும்"
+    },
+    {
+     "value": "comes_goes",
+     "icon": "activity",
+     "label_en": "Comes and goes",
+     "label_hi": "आता-जाता है",
+     "label_te": "వచ్చి పోతుంది",
+     "label_ta": "வந்து போகும்"
+    },
+    {
+     "value": "worsening",
+     "icon": "trending-up",
+     "label_en": "Getting worse",
+     "label_hi": "बढ़ रहा है",
+     "label_te": "పెరుగుతోంది",
+     "label_ta": "அதிகரிக்கிறது"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "exacerbating_relieving",
+   "field": "exacerbating_relieving",
+   "group": "backbone",
+   "input_type": "free_text",
+   "text_en": "What makes it worse or better? For example eating, walking or rest.",
+   "text_hi": "किस चीज़ से यह बढ़ता या घटता है? जैसे खाना, चलना या आराम।",
+   "text_te": "దేనివల్ల ఇది ఎక్కువ లేదా తక్కువ అవుతుంది? ఉదాహరణకు తినడం, నడవడం, విశ్రాంతి.",
+   "text_ta": "எதனால் இது அதிகமாகிறது அல்லது குறைகிறது? உதாரணமாக சாப்பிடுதல், நடத்தல், ஓய்வு.",
+   "options": [],
+   "optional": true
+  },
+  {
+   "id": "severity",
+   "field": "severity",
+   "group": "backbone",
+   "input_type": "pain_scale",
+   "text_en": "How bad is it, from 0 to 10?",
+   "text_hi": "यह कितना तेज़ है? 0 से 10 तक बताइए।",
+   "text_te": "ఇది ఎంత తీవ్రంగా ఉంది? 0 నుండి 10 వరకు చెప్పండి.",
+   "text_ta": "இது எவ்வளவு தீவிரம்? 0 முதல் 10 வரை சொல்லுங்கள்.",
+   "options": [],
+   "optional": false
+  },
+  {
+   "id": "allergies",
+   "field": "allergies",
+   "group": "backbone",
+   "input_type": "free_text",
+   "text_en": "Are you allergic to any medicine or food? Say none if not.",
+   "text_hi": "क्या आपको किसी दवा या खाने से एलर्जी है? नहीं तो \"नहीं\" कहिए।",
+   "text_te": "మీకు ఏదైనా మందు లేదా ఆహారం అలెర్జీ ఉందా? లేకపోతే \"లేదు\" అనండి.",
+   "text_ta": "உங்களுக்கு ஏதாவது மருந்து அல்லது உணவு ஒவ்வாமை உள்ளதா? இல்லையென்றால் \"இல்லை\" என்று சொல்லுங்கள்.",
+   "options": [],
+   "optional": false
+  },
+  {
+   "id": "current_meds",
+   "field": "current_meds",
+   "group": "backbone",
+   "input_type": "choice",
+   "text_en": "Are you taking any medicines now? You can scan your prescription.",
+   "text_hi": "क्या आप अभी कोई दवा ले रहे हैं? आप अपना पर्चा स्कैन कर सकते हैं।",
+   "text_te": "మీరు ప్రస్తుతం ఏవైనా మందులు వాడుతున్నారా? మీ ప్రిస్క్రిప్షన్‌ను స్కాన్ చేయవచ్చు.",
+   "text_ta": "நீங்கள் இப்போது ஏதாவது மருந்துகள் எடுக்கிறீர்களா? உங்கள் மருந்துச் சீட்டை ஸ்கேன் செய்யலாம்.",
+   "options": [
+    {
+     "value": "scan",
+     "icon": "scan-line",
+     "label_en": "Scan prescription",
+     "label_hi": "पर्चा स्कैन करें",
+     "label_te": "ప్రిస్క్రిప్షన్ స్కాన్ చేయండి",
+     "label_ta": "மருந்துச் சீட்டை ஸ்கேன் செய்"
+    },
+    {
+     "value": "tell",
+     "icon": "mic",
+     "label_en": "Tell me",
+     "label_hi": "बोलकर बताएँ",
+     "label_te": "చెప్పండి",
+     "label_ta": "சொல்கிறேன்"
+    },
+    {
+     "value": "none",
+     "icon": "ban",
+     "label_en": "No medicines",
+     "label_hi": "कोई दवा नहीं",
+     "label_te": "మందులు లేవు",
+     "label_ta": "மருந்துகள் இல்லை"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "past_history",
+   "field": "past_history",
+   "group": "backbone",
+   "input_type": "multi_choice",
+   "text_en": "Do you have any long-term illness?",
+   "text_hi": "क्या आपको कोई पुरानी बीमारी है?",
+   "text_te": "మీకు ఏదైనా దీర్ఘకాలిక వ్యాధి ఉందా?",
+   "text_ta": "உங்களுக்கு ஏதாவது நீண்டகால நோய் உள்ளதா?",
+   "options": [
+    {
+     "value": "diabetes",
+     "icon": "droplet",
+     "label_en": "Diabetes (sugar)",
+     "label_hi": "मधुमेह (शुगर)",
+     "label_te": "షుగర్ వ్యాధి",
+     "label_ta": "சர்க்கரை நோய்"
+    },
+    {
+     "value": "hypertension",
+     "icon": "gauge",
+     "label_en": "High blood pressure",
+     "label_hi": "उच्च रक्तचाप",
+     "label_te": "అధిక రక్తపోటు",
+     "label_ta": "உயர் இரத்த அழுத்தம்"
+    },
+    {
+     "value": "heart_disease",
+     "icon": "heart-pulse",
+     "label_en": "Heart disease",
+     "label_hi": "हृदय रोग",
+     "label_te": "గుండె జబ్బు",
+     "label_ta": "இதய நோய்"
+    },
+    {
+     "value": "asthma",
+     "icon": "wind",
+     "label_en": "Asthma",
+     "label_hi": "दमा",
+     "label_te": "ఆస్తమా",
+     "label_ta": "ஆஸ்துமா"
+    },
+    {
+     "value": "thyroid",
+     "icon": "activity",
+     "label_en": "Thyroid",
+     "label_hi": "थायरॉइड",
+     "label_te": "థైరాయిడ్",
+     "label_ta": "தைராய்டு"
+    },
+    {
+     "value": "none",
+     "icon": "ban",
+     "label_en": "None",
+     "label_hi": "कुछ नहीं",
+     "label_te": "ఏమీ లేవు",
+     "label_ta": "எதுவும் இல்லை"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "ayush_mode",
+   "field": "ayush_mode",
+   "group": "backbone",
+   "input_type": "yes_no",
+   "text_en": "Would you like to answer a few extra questions about food, sleep and energy? This is optional.",
+   "text_hi": "क्या आप खाने, नींद और ताक़त के बारे में कुछ और सवालों के जवाब देना चाहेंगे? यह वैकल्पिक है।",
+   "text_te": "ఆహారం, నిద్ర, శక్తి గురించి మరికొన్ని ప్రశ్నలకు సమాధానం ఇవ్వాలనుకుంటున్నారా? ఇది ఐచ్ఛికం.",
+   "text_ta": "உணவு, தூக்கம், சக்தி பற்றிய மேலும் சில கேள்விகளுக்கு பதில் சொல்ல விரும்புகிறீர்களா? இது விருப்பம் மட்டுமே.",
+   "options": [
+    {
+     "value": "yes",
+     "icon": "check",
+     "label_en": "Yes",
+     "label_hi": "हाँ",
+     "label_te": "అవును",
+     "label_ta": "ஆம்"
+    },
+    {
+     "value": "no",
+     "icon": "x",
+     "label_en": "No",
+     "label_hi": "नहीं",
+     "label_te": "కాదు",
+     "label_ta": "இல்லை"
+    }
+   ],
+   "optional": false
+  },
+  {
+   "id": "appetite",
+   "field": "ahara_shakti",
+   "group": "ayush",
+   "input_type": "choice",
+   "text_en": "How is your appetite?",
+   "text_hi": "आपकी भूख कैसी है?",
+   "text_te": "మీ ఆకలి ఎలా ఉంది?",
+   "text_ta": "உங்கள் பசி எப்படி இருக்கிறது?",
+   "options": [
+    {
+     "value": "good",
+     "icon": "smile",
+     "label_en": "Good",
+     "label_hi": "अच्छी",
+     "label_te": "బాగుంది",
+     "label_ta": "நன்றாக உள்ளது"
+    },
+    {
+     "value": "moderate",
+     "icon": "meh",
+     "label_en": "Moderate",
+     "label_hi": "सामान्य",
+     "label_te": "మధ్యస్థం",
+     "label_ta": "மிதமாக உள்ளது"
+    },
+    {
+     "value": "poor",
+     "icon": "frown",
+     "label_en": "Poor",
+     "label_hi": "कम",
+     "label_te": "తక్కువ",
+     "label_ta": "குறைவு"
+    }
+   ],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "digestion",
+   "field": "digestion",
+   "group": "ayush",
+   "input_type": "yes_no",
+   "text_en": "Do you have gas, acidity or constipation often?",
+   "text_hi": "क्या आपको अक्सर गैस, एसिडिटी या कब्ज़ रहती है?",
+   "text_te": "మీకు తరచుగా గ్యాస్, ఎసిడిటీ లేదా మలబద్ధకం ఉంటుందా?",
+   "text_ta": "உங்களுக்கு அடிக்கடி வாயு, அசிடிட்டி அல்லது மலச்சிக்கல் உள்ளதா?",
+   "options": [
+    {
+     "value": "yes",
+     "icon": "check",
+     "label_en": "Yes",
+     "label_hi": "हाँ",
+     "label_te": "అవును",
+     "label_ta": "ஆம்"
+    },
+    {
+     "value": "no",
+     "icon": "x",
+     "label_en": "No",
+     "label_hi": "नहीं",
+     "label_te": "కాదు",
+     "label_ta": "இல்லை"
+    }
+   ],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "energy",
+   "field": "vyayama_shakti",
+   "group": "ayush",
+   "input_type": "choice",
+   "text_en": "How easily do you get tired?",
+   "text_hi": "आपको कितनी जल्दी थकान होती है?",
+   "text_te": "మీరు ఎంత త్వరగా అలసిపోతారు?",
+   "text_ta": "நீங்கள் எவ்வளவு சீக்கிரம் களைப்படைகிறீர்கள்?",
+   "options": [
+    {
+     "value": "rarely",
+     "icon": "battery-full",
+     "label_en": "Not easily",
+     "label_hi": "आसानी से नहीं",
+     "label_te": "సులభంగా కాదు",
+     "label_ta": "எளிதாக அல்ல"
+    },
+    {
+     "value": "sometimes",
+     "icon": "battery-medium",
+     "label_en": "Somewhat",
+     "label_hi": "कुछ हद तक",
+     "label_te": "కొంతవరకు",
+     "label_ta": "ஓரளவு"
+    },
+    {
+     "value": "easily",
+     "icon": "battery-low",
+     "label_en": "Very easily",
+     "label_hi": "बहुत जल्दी",
+     "label_te": "చాలా త్వరగా",
+     "label_ta": "மிக சீக்கிரம்"
+    }
+   ],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "food_habits",
+   "field": "satmya",
+   "group": "ayush",
+   "input_type": "free_text",
+   "text_en": "What food do you usually eat? Is there any food that does not suit you?",
+   "text_hi": "आप आम तौर पर क्या खाते हैं? कोई ऐसा खाना जो आपको सूट नहीं करता?",
+   "text_te": "మీరు సాధారణంగా ఏ ఆహారం తింటారు? మీకు సరిపడని ఆహారం ఏదైనా ఉందా?",
+   "text_ta": "நீங்கள் பொதுவாக என்ன உணவு சாப்பிடுகிறீர்கள்? உங்களுக்கு ஒத்துக்கொள்ளாத உணவு ஏதாவது உள்ளதா?",
+   "options": [],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "height_cm",
+   "field": "height_cm",
+   "group": "ayush",
+   "input_type": "number",
+   "text_en": "What is your height in centimetres?",
+   "text_hi": "आपकी लंबाई सेंटीमीटर में कितनी है?",
+   "text_te": "మీ ఎత్తు సెంటీమీటర్లలో ఎంత?",
+   "text_ta": "உங்கள் உயரம் சென்டிமீட்டரில் எவ்வளவு?",
+   "options": [],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "weight_kg",
+   "field": "weight_kg",
+   "group": "ayush",
+   "input_type": "number",
+   "text_en": "What is your weight in kilograms?",
+   "text_hi": "आपका वज़न किलो में कितना है?",
+   "text_te": "మీ బరువు కిలోల్లో ఎంత?",
+   "text_ta": "உங்கள் எடை கிலோவில் எவ்வளவு?",
+   "options": [],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "prakriti_build",
+   "field": "prakriti_build",
+   "group": "ayush",
+   "input_type": "choice",
+   "text_en": "How is your body build?",
+   "text_hi": "आपका शरीर कैसा है?",
+   "text_te": "మీ శరీర నిర్మాణం ఎలా ఉంది?",
+   "text_ta": "உங்கள் உடல்வாகு எப்படி?",
+   "options": [
+    {
+     "value": "vata",
+     "icon": "user",
+     "label_en": "Thin, light",
+     "label_hi": "पतला, हल्का",
+     "label_te": "సన్నగా, తేలికగా",
+     "label_ta": "ஒல்லியாக, இலகுவாக"
+    },
+    {
+     "value": "pitta",
+     "icon": "user",
+     "label_en": "Medium",
+     "label_hi": "मध्यम",
+     "label_te": "మధ్యస్థంగా",
+     "label_ta": "நடுத்தரமாக"
+    },
+    {
+     "value": "kapha",
+     "icon": "user",
+     "label_en": "Heavy, broad",
+     "label_hi": "भारी, चौड़ा",
+     "label_te": "బరువుగా, లావుగా",
+     "label_ta": "கனமாக, பருமனாக"
+    }
+   ],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "prakriti_heat",
+   "field": "prakriti_heat",
+   "group": "ayush",
+   "input_type": "choice",
+   "text_en": "Do you feel hot or cold more easily?",
+   "text_hi": "आपको गर्मी ज़्यादा लगती है या ठंड?",
+   "text_te": "మీకు వేడి ఎక్కువగా అనిపిస్తుందా లేక చలా?",
+   "text_ta": "உங்களுக்கு வெப்பம் அதிகமாக தெரிகிறதா அல்லது குளிரா?",
+   "options": [
+    {
+     "value": "vata",
+     "icon": "snowflake",
+     "label_en": "Feel cold easily",
+     "label_hi": "ठंड ज़्यादा लगती है",
+     "label_te": "చలి ఎక్కువ",
+     "label_ta": "குளிர் அதிகம்"
+    },
+    {
+     "value": "pitta",
+     "icon": "sun",
+     "label_en": "Feel hot easily",
+     "label_hi": "गर्मी ज़्यादा लगती है",
+     "label_te": "వేడి ఎక్కువ",
+     "label_ta": "வெப்பம் அதிகம்"
+    },
+    {
+     "value": "kapha",
+     "icon": "cloud",
+     "label_en": "Neither",
+     "label_hi": "दोनों नहीं",
+     "label_te": "రెండూ కాదు",
+     "label_ta": "இரண்டும் இல்லை"
+    }
+   ],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "prakriti_sleep",
+   "field": "prakriti_sleep",
+   "group": "ayush",
+   "input_type": "choice",
+   "text_en": "How is your sleep?",
+   "text_hi": "आपकी नींद कैसी है?",
+   "text_te": "మీ నిద్ర ఎలా ఉంది?",
+   "text_ta": "உங்கள் தூக்கம் எப்படி?",
+   "options": [
+    {
+     "value": "vata",
+     "icon": "moon",
+     "label_en": "Light, broken",
+     "label_hi": "हल्की, टूटती हुई",
+     "label_te": "తేలికగా, మధ్యలో మెలకువ",
+     "label_ta": "இலேசான, இடையில் விழிப்பு"
+    },
+    {
+     "value": "pitta",
+     "icon": "moon",
+     "label_en": "Moderate",
+     "label_hi": "सामान्य",
+     "label_te": "మధ్యస్థం",
+     "label_ta": "மிதமான"
+    },
+    {
+     "value": "kapha",
+     "icon": "moon",
+     "label_en": "Deep, long",
+     "label_hi": "गहरी, लंबी",
+     "label_te": "గాఢంగా, ఎక్కువసేపు",
+     "label_ta": "ஆழ்ந்த, நீண்ட"
+    }
+   ],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  },
+  {
+   "id": "prakriti_hunger",
+   "field": "prakriti_hunger",
+   "group": "ayush",
+   "input_type": "choice",
+   "text_en": "How is your hunger?",
+   "text_hi": "आपकी भूख का तरीका कैसा है?",
+   "text_te": "మీ ఆకలి తీరు ఎలా ఉంది?",
+   "text_ta": "உங்கள் பசி எப்படி?",
+   "options": [
+    {
+     "value": "vata",
+     "icon": "utensils",
+     "label_en": "Irregular",
+     "label_hi": "अनियमित",
+     "label_te": "క్రమం లేదు",
+     "label_ta": "ஒழுங்கற்றது"
+    },
+    {
+     "value": "pitta",
+     "icon": "utensils",
+     "label_en": "Strong, irritable if late",
+     "label_hi": "तेज़, देर होने पर चिड़चिड़ाहट",
+     "label_te": "ఎక్కువ, ఆలస్యమైతే చిరాకు",
+     "label_ta": "அதிகம், தாமதமானால் எரிச்சல்"
+    },
+    {
+     "value": "kapha",
+     "icon": "utensils",
+     "label_en": "Slow, can skip meals",
+     "label_hi": "धीमी, खाना छोड़ सकते हैं",
+     "label_te": "తక్కువ, భోజనం మానేయగలను",
+     "label_ta": "குறைவு, உணவைத் தவிர்க்க முடியும்"
+    }
+   ],
+   "optional": false,
+   "applies_if": {
+    "field": "ayush_mode",
+    "in": [
+     "yes"
+    ]
+   }
+  }
+ ]
+}

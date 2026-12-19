@@ -1,1 +1,103 @@
-"""llm service placeholder. Implemented in Step 1 (see docs/KIRO_BUILD.md)."""
+"""The ONLY place that calls an LLM (Gemini via google-genai, optional Groq fallback).
+
+`generate_json(prompt, schema, images=None)` returns a validated Pydantic object. It asks for JSON mode,
+uses a 20 s timeout, retries once, then tries the fallback model/provider and finally raises
+`LLMUnavailable`. Callers must catch that and fall back to a deterministic path.
+"""
+import json
+import logging
+from typing import Optional, TypeVar
+
+import httpx
+from pydantic import BaseModel
+
+from ..config import get_settings
+
+log = logging.getLogger(__name__)
+
+T = TypeVar("T", bound=BaseModel)
+TIMEOUT_S = 20
+RETRIES = 1  # one retry after the first attempt
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+
+# images are (bytes, mime_type) pairs
+Image = tuple[bytes, str]
+
+
+class LLMUnavailable(Exception):
+    """Raised when no LLM is configured or every attempt failed or returned invalid output."""
+
+
+def _call_gemini(model: str, prompt: str, schema: type[BaseModel],
+                 images: Optional[list[Image]]) -> str:
+    """Call Gemini in JSON mode and return the raw JSON text."""
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(
+        api_key=get_settings().gemini_api_key,
+        http_options=types.HttpOptions(timeout=TIMEOUT_S * 1000),
+    )
+    parts: list = [types.Part.from_bytes(data=d, mime_type=m) for d, m in (images or [])]
+    parts.append(prompt)
+    config = types.GenerateContentConfig(
+        response_mime_type="application/json", response_schema=schema, temperature=0.1
+    )
+    resp = client.models.generate_content(model=model, contents=parts, config=config)
+    return resp.text or ""
+
+
+def _call_groq(prompt: str, schema: type[BaseModel]) -> str:
+    """Call Groq (OpenAI-compatible, text only) in JSON mode and return the raw JSON text."""
+    s = get_settings()
+    system = "Reply with a single JSON object matching this JSON schema: " + json.dumps(
+        schema.model_json_schema())
+    body = {
+        "model": s.groq_model,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+        "response_format": {"type": "json_object"},
+        "temperature": 0.1,
+    }
+    r = httpx.post(GROQ_URL, json=body, timeout=TIMEOUT_S,
+                   headers={"Authorization": f"Bearer {s.groq_api_key}"})
+    r.raise_for_status()
+    return r.json()["choices"][0]["message"]["content"]
+
+
+def _attempts(images: Optional[list[Image]]) -> list[tuple[str, str]]:
+    """Ordered (provider, model) attempts for the current configuration."""
+    s = get_settings()
+    plan: list[tuple[str, str]] = []
+    if s.gemini_api_key:
+        plan.append(("gemini", s.gemini_model))
+        if s.gemini_fallback_model and s.gemini_fallback_model != s.gemini_model:
+            plan.append(("gemini", s.gemini_fallback_model))
+    if s.groq_api_key and s.groq_model and not images:  # Groq path is text only
+        plan.append(("groq", s.groq_model))
+    return plan
+
+
+def _run_once(provider: str, model: str, prompt: str, schema: type[T],
+              images: Optional[list[Image]]) -> T:
+    """Make one call and validate the output against the schema."""
+    raw = _call_gemini(model, prompt, schema, images) if provider == "gemini" \
+        else _call_groq(prompt, schema)
+    return schema.model_validate(json.loads(raw))
+
+
+def generate_json(prompt: str, schema: type[T], images: Optional[list[Image]] = None) -> T:
+    """Return `schema` populated by the LLM, or raise LLMUnavailable.
+
+    Each configured (provider, model) gets 1 attempt plus 1 retry. Never logs the prompt.
+    """
+    plan = _attempts(images)
+    if not plan:
+        raise LLMUnavailable("no LLM configured")
+    for provider, model in plan:
+        for attempt in range(RETRIES + 1):
+            try:
+                return _run_once(provider, model, prompt, schema, images)
+            except Exception as exc:  # noqa: BLE001 - any failure means "try the next option"
+                log.warning("llm %s/%s attempt %d failed: %s", provider, model, attempt + 1,
+                            type(exc).__name__)
+    raise LLMUnavailable("all LLM attempts failed")
