@@ -135,10 +135,12 @@ export class ApiError extends Error {
 }
 
 const TIMEOUT_MS = 20000;
+// Vision/LLM endpoints (OCR) routinely take 25-45s, well past the default; give them room.
+const OCR_TIMEOUT_MS = 60000;
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function request<T>(path: string, init: RequestInit = {}, timeoutMs = TIMEOUT_MS): Promise<T> {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(path, { ...init, signal: ctrl.signal });
     if (!res.ok) {
@@ -169,7 +171,7 @@ const realApi = {
     const form = new FormData();
     form.append("session_id", session_id);
     form.append("file", file);
-    return request<OcrResult>("/api/ocr", { method: "POST", body: form });
+    return request<OcrResult>("/api/ocr", { method: "POST", body: form }, OCR_TIMEOUT_MS);
   },
   updateDocument: (doc_id: string, corrections: Correction[]) =>
     request<{ ok: boolean; doc_id: string; applied: AppliedCorrection[] }>(`/api/documents/${doc_id}`, json("PUT", { corrections })),
